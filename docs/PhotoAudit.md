@@ -24,12 +24,10 @@ eight-bit output operation, not preservation of a high-bit-depth gray original.
 
 The public `RgbFrame` fields describe the **output** encoding:
 
-| Field | Meaning |
-| --- | --- |
-| `colorSpace` | `gbr`: encoded RGB components, not an sRGB profile assertion |
-| `colorRange` | `pc`: full-range RGB24 code values |
-| `colorTransfer` | Resolved source transfer name, or `unknown`; unchanged |
-| `colorPrimaries` | Resolved source primaries name, or `unknown`; unchanged |
+- Field: `colorSpace`; Meaning: `gbr`: encoded RGB components, not an sRGB profile assertion
+- Field: `colorRange`; Meaning: `pc`: full-range RGB24 code values
+- Field: `colorTransfer`; Meaning: Resolved source transfer name, or `unknown`; unchanged
+- Field: `colorPrimaries`; Meaning: Resolved source primaries name, or `unknown`; unchanged
 
 Matrix/range conversion does not perform transfer-function, gamut, or ICC
 conversion. A BT.709 transfer or a PQ transfer remains so tagged after decoding.
@@ -42,17 +40,15 @@ except legacy `yuvj*` formats, and to full for RGB/palette/gray formats. These a
 assumptions, not discovered color facts. Source transfer and primaries remain
 `unknown` when absent. The frame metadata preserves the following provenance:
 
-| Metadata key | Value |
-| --- | --- |
-| `iiCamera.color.sourceSpace` | Resolved or assumed source matrix name |
-| `iiCamera.color.sourceRange` | Resolved or assumed source range name |
-| `iiCamera.color.sourceSpaceAssumed` | `true` when neither frame nor codec parameters specified it |
-| `iiCamera.color.sourceRangeAssumed` | `true` when neither frame nor codec parameters specified it |
-| `iiCamera.color.transferConverted` | `false` |
-| `iiCamera.color.primariesConverted` | `false` |
-| `iiCamera.color.precision` | `8-bit` |
-| `iiCamera.color.hdrPreserved` | `false` |
-| `iiCamera.color.iccProfilePresent` | Presence in decoded-frame or coded-stream side data; profile bytes are not retained |
+- Metadata key: `iiCamera.color.sourceSpace`; Value: Resolved or assumed source matrix name
+- Metadata key: `iiCamera.color.sourceRange`; Value: Resolved or assumed source range name
+- Metadata key: `iiCamera.color.sourceSpaceAssumed`; Value: `true` when neither frame nor codec parameters specified it
+- Metadata key: `iiCamera.color.sourceRangeAssumed`; Value: `true` when neither frame nor codec parameters specified it
+- Metadata key: `iiCamera.color.transferConverted`; Value: `false`
+- Metadata key: `iiCamera.color.primariesConverted`; Value: `false`
+- Metadata key: `iiCamera.color.precision`; Value: `8-bit`
+- Metadata key: `iiCamera.color.hdrPreserved`; Value: `false`
+- Metadata key: `iiCamera.color.iccProfilePresent`; Value: Presence in decoded-frame or coded-stream side data; profile bytes are not retained
 
 The output has three channels and no alpha. Eight-bit conversion may discard
 input precision and extended radiance. Keeping an HDR transfer tag is not HDR

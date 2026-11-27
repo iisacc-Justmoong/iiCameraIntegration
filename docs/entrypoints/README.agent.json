@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "c0226c945e82b5b116b829b8d2c2bd07c6f95056351049f2e3db6045ff866c69",
-    "bytes": 12004,
-    "line_count": 225,
+    "sha256": "aec9026377765ec7147c9a0ba83041332f0a6912ff04318a67c0cf2ddfdc06d1",
+    "bytes": 12155,
+    "line_count": 223,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -82,102 +82,97 @@
     },
     {
       "id": "b000009",
-      "kind": "table",
       "start_line": 20,
-      "end_line": 27,
-      "raw": "| Requirement | API | Implemented behavior |\n| --- | --- | --- |\n| Camera metadata | `CameraInfo`, `SensorInfo`, `LensInfo`, `CameraFormat` | Device identity, sensor/lens fields, format/frame-rate capabilities, active format, controls, and provider extension metadata. Unknown measurements remain optional. |\n| Bulk feature inspection | `ControlPort::queryAll`, `CameraDeviceSystem::features`, `NativeCameraSystem::features`, `CameraPairing::features` | Single-device or all-device reports with capabilities, current values, native/vendor features and per-item errors; metadata-only mode avoids current-value reads. |\n| Lens, field of view, variable aperture | `ControlPort`, `ControlCapability`, `ControlCommand` | Typed read/write commands with supported units, ranges, steps, modes, and identifiers. Rejects unsupported/read-only controls before dispatch. Includes rectilinear optical conversion functions. |\n| Camera media capture | `PacketCapture`, `decodeRgbFrame`, `recordMedia` | FFmpeg device/file/network input, timestamped stream packets, decoded RGB still frames, and bounded recordings by remuxing compatible streams. |\n| Codec/format recognition | `codecCatalog`, `formatCatalog`, `probeMedia`, `probeMediaBytes` | All codec descriptors and input/output formats registered in the linked FFmpeg build. Content probing identifies container and each stream codec independently of its extension; codec identity is separate from decoder/encoder availability. |\n| Hardware discovery and pairing | `CameraDeviceSystem`, `CameraPairing`, `NativeCameraSystem::devices/pair` | Validated discovery snapshots, exact-ID session pairing, ready/disconnected/unpaired status, revocable controls and explicit/RAII release. Apple pairing attaches actual camera input to a stopped session; hardware authentication requires a separate provider. |\n",
-      "columns": [
-        "Requirement",
-        "API",
-        "Implemented behavior"
-      ],
-      "rows": [
-        [
-          "Camera metadata",
-          "`CameraInfo`, `SensorInfo`, `LensInfo`, `CameraFormat`",
-          "Device identity, sensor/lens fields, format/frame-rate capabilities, active format, controls, and provider extension metadata. Unknown measurements remain optional."
-        ],
-        [
-          "Bulk feature inspection",
-          "`ControlPort::queryAll`, `CameraDeviceSystem::features`, `NativeCameraSystem::features`, `CameraPairing::features`",
-          "Single-device or all-device reports with capabilities, current values, native/vendor features and per-item errors; metadata-only mode avoids current-value reads."
-        ],
-        [
-          "Lens, field of view, variable aperture",
-          "`ControlPort`, `ControlCapability`, `ControlCommand`",
-          "Typed read/write commands with supported units, ranges, steps, modes, and identifiers. Rejects unsupported/read-only controls before dispatch. Includes rectilinear optical conversion functions."
-        ],
-        [
-          "Camera media capture",
-          "`PacketCapture`, `decodeRgbFrame`, `recordMedia`",
-          "FFmpeg device/file/network input, timestamped stream packets, decoded RGB still frames, and bounded recordings by remuxing compatible streams."
-        ],
-        [
-          "Codec/format recognition",
-          "`codecCatalog`, `formatCatalog`, `probeMedia`, `probeMediaBytes`",
-          "All codec descriptors and input/output formats registered in the linked FFmpeg build. Content probing identifies container and each stream codec independently of its extension; codec identity is separate from decoder/encoder availability."
-        ],
-        [
-          "Hardware discovery and pairing",
-          "`CameraDeviceSystem`, `CameraPairing`, `NativeCameraSystem::devices/pair`",
-          "Validated discovery snapshots, exact-ID session pairing, ready/disconnected/unpaired status, revocable controls and explicit/RAII release. Apple pairing attaches actual camera input to a stopped session; hardware authentication requires a separate provider."
-        ]
+      "end_line": 25,
+      "raw": "- Requirement: Camera metadata; API: `CameraInfo`, `SensorInfo`, `LensInfo`, `CameraFormat`; Implemented behavior: Device identity, sensor/lens fields, format/frame-rate capabilities, active format, controls, and provider extension metadata. Unknown measurements remain optional.\n- Requirement: Bulk feature inspection; API: `ControlPort::queryAll`, `CameraDeviceSystem::features`, `NativeCameraSystem::features`, `CameraPairing::features`; Implemented behavior: Single-device or all-device reports with capabilities, current values, native/vendor features and per-item errors; metadata-only mode avoids current-value reads.\n- Requirement: Lens, field of view, variable aperture; API: `ControlPort`, `ControlCapability`, `ControlCommand`; Implemented behavior: Typed read/write commands with supported units, ranges, steps, modes, and identifiers. Rejects unsupported/read-only controls before dispatch. Includes rectilinear optical conversion functions.\n- Requirement: Camera media capture; API: `PacketCapture`, `decodeRgbFrame`, `recordMedia`; Implemented behavior: FFmpeg device/file/network input, timestamped stream packets, decoded RGB still frames, and bounded recordings by remuxing compatible streams.\n- Requirement: Codec/format recognition; API: `codecCatalog`, `formatCatalog`, `probeMedia`, `probeMediaBytes`; Implemented behavior: All codec descriptors and input/output formats registered in the linked FFmpeg build. Content probing identifies container and each stream codec independently of its extension; codec identity is separate from decoder/encoder availability.\n- Requirement: Hardware discovery and pairing; API: `CameraDeviceSystem`, `CameraPairing`, `NativeCameraSystem::devices/pair`; Implemented behavior: Validated discovery snapshots, exact-ID session pairing, ready/disconnected/unpaired status, revocable controls and explicit/RAII release. Apple pairing attaches actual camera input to a stopped session; hardware authentication requires a separate provider.\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Requirement: Camera metadata; API: `CameraInfo`, `SensorInfo`, `LensInfo`, `CameraFormat`; Implemented behavior: Device identity, sensor/lens fields, format/frame-rate capabilities, active format, controls, and provider extension metadata. Unknown measurements remain optional.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Requirement: Bulk feature inspection; API: `ControlPort::queryAll`, `CameraDeviceSystem::features`, `NativeCameraSystem::features`, `CameraPairing::features`; Implemented behavior: Single-device or all-device reports with capabilities, current values, native/vendor features and per-item errors; metadata-only mode avoids current-value reads.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Requirement: Lens, field of view, variable aperture; API: `ControlPort`, `ControlCapability`, `ControlCommand`; Implemented behavior: Typed read/write commands with supported units, ranges, steps, modes, and identifiers. Rejects unsupported/read-only controls before dispatch. Includes rectilinear optical conversion functions.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Requirement: Camera media capture; API: `PacketCapture`, `decodeRgbFrame`, `recordMedia`; Implemented behavior: FFmpeg device/file/network input, timestamped stream packets, decoded RGB still frames, and bounded recordings by remuxing compatible streams.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Requirement: Codec/format recognition; API: `codecCatalog`, `formatCatalog`, `probeMedia`, `probeMediaBytes`; Implemented behavior: All codec descriptors and input/output formats registered in the linked FFmpeg build. Content probing identifies container and each stream codec independently of its extension; codec identity is separate from decoder/encoder availability.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Requirement: Hardware discovery and pairing; API: `CameraDeviceSystem`, `CameraPairing`, `NativeCameraSystem::devices/pair`; Implemented behavior: Validated discovery snapshots, exact-ID session pairing, ready/disconnected/unpaired status, revocable controls and explicit/RAII release. Apple pairing attaches actual camera input to a stopped session; hardware authentication requires a separate provider.",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 28,
-      "end_line": 28,
+      "start_line": 26,
+      "end_line": 26,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "paragraph",
-      "start_line": 29,
-      "end_line": 39,
+      "start_line": 27,
+      "end_line": 37,
       "raw": "`NativeCameraSystem` selects AVFoundation on Apple platforms, V4L2 on Linux,\nMedia Foundation on Windows and Camera2 NDK on Android API 24+. This covers\nOS-visible built-in, USB/UVC, capture-card, external and virtual cameras where\nthe platform driver exposes them. Android reports every static metadata tag;\nits live request/result controls remain owned by the host capture session.\nSee [compatibility and complete inspection](docs/Features.md).\nVendor providers use the same callback APIs without leaking native types.\nFFmpeg supplies device/network capture independently, including RTSP/HTTP\nsources and `avfoundation`, `dshow`, `v4l2`, and `lavfi` when enabled in its build.\nNetwork URLs are explicit `MediaSource` inputs; PTP-only cameras and proprietary\nauthentication require a corresponding provider.\n"
     },
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 40,
-      "end_line": 40,
+      "start_line": 38,
+      "end_line": 38,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "paragraph",
-      "start_line": 41,
-      "end_line": 44,
+      "start_line": 39,
+      "end_line": 42,
       "raw": "The new callback fields change public object layouts. Consumers must rebuild\nagainst 0.4; CMake same-minor compatibility prevents linking 0.3 consumers to\nthis ABI. Existing aggregate callback source usage remains valid because the\nnew fields are optional and appended.\n"
     },
     {
       "id": "b000014",
       "kind": "blank",
-      "start_line": 45,
-      "end_line": 45,
+      "start_line": 43,
+      "end_line": 43,
       "raw": "\n"
     },
     {
       "id": "b000015",
       "kind": "paragraph",
-      "start_line": 46,
-      "end_line": 50,
+      "start_line": 44,
+      "end_line": 48,
       "raw": "No API promises access to metadata that firmware or the OS hides. Unknown,\nproprietary, future, and disabled codecs are not universally recognizable.\nThe catalog describes the connected build, including recognized identities without\nan available encoder/decoder. Recording preserves the original codec; conversion\nto a different codec is outside the current recording API.\n"
     },
     {
       "id": "b000016",
       "kind": "blank",
-      "start_line": 51,
-      "end_line": 51,
+      "start_line": 49,
+      "end_line": 49,
       "raw": "\n"
     },
     {
       "id": "b000017",
       "kind": "heading",
-      "start_line": 52,
-      "end_line": 52,
+      "start_line": 50,
+      "end_line": 50,
       "raw": "## Build and verify\n",
       "level": 2,
       "title": "Build and verify"
@@ -185,29 +180,29 @@
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 53,
-      "end_line": 53,
+      "start_line": 51,
+      "end_line": 51,
       "raw": "\n"
     },
     {
       "id": "b000019",
       "kind": "paragraph",
-      "start_line": 54,
-      "end_line": 56,
+      "start_line": 52,
+      "end_line": 54,
       "raw": "Requires CMake 3.24+, a C++23 compiler supporting `std::expected`, and (by default)\nFFmpeg development libraries discoverable through pkg-config: `libavformat`,\n`libavcodec`, `libavdevice`, `libavutil`, and `libswscale`.\n"
     },
     {
       "id": "b000020",
       "kind": "blank",
-      "start_line": 57,
-      "end_line": 57,
+      "start_line": 55,
+      "end_line": 55,
       "raw": "\n"
     },
     {
       "id": "b000021",
       "kind": "fenced_code",
-      "start_line": 58,
-      "end_line": 63,
+      "start_line": 56,
+      "end_line": 61,
       "raw": "```sh\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release\ncmake --build build --parallel 2\nctest --test-dir build --output-on-failure\ncmake --install build --prefix \"$PWD/build/install\"\n```\n",
       "language": "sh",
       "code": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release\ncmake --build build --parallel 2\nctest --test-dir build --output-on-failure\ncmake --install build --prefix \"$PWD/build/install\"\n",
@@ -216,57 +211,57 @@
     {
       "id": "b000022",
       "kind": "blank",
-      "start_line": 64,
-      "end_line": 64,
+      "start_line": 62,
+      "end_line": 62,
       "raw": "\n"
     },
     {
       "id": "b000023",
       "kind": "paragraph",
-      "start_line": 65,
-      "end_line": 70,
+      "start_line": 63,
+      "end_line": 68,
       "raw": "For the repeatable shared/static/core package-consumer verification, run\n`tools/verify.sh`. Use `tools/verify.sh --sanitize` to also run an ASan/UBSan\nconfiguration with a compatible Clang compiler.\nUse `tools/verify.sh --photo --sanitize` to build the sibling `iiGraphicAdjust`\nsource and verify the optional photo component, both SDKs and their installed\nconsumers. Every generated file and staging prefix stays under `build/`.\n"
     },
     {
       "id": "b000024",
       "kind": "blank",
-      "start_line": 71,
-      "end_line": 71,
+      "start_line": 69,
+      "end_line": 69,
       "raw": "\n"
     },
     {
       "id": "b000025",
       "kind": "paragraph",
-      "start_line": 72,
-      "end_line": 77,
+      "start_line": 70,
+      "end_line": 75,
       "raw": "For a standard-library-only build, use\n`-DIICAMERA_WITH_FFMPEG=OFF -DIICAMERA_WITH_NATIVE=OFF`; metadata, validation,\noptics, and custom control ports remain usable. Media/native functions explicitly\nreturn unavailable. Shared and static builds are supported. Build variants and\npackage consumer builds remain under `build/`; the Media consumer's temporary\nruntime fixtures are created under its `resources/` directory and cleaned up.\n"
     },
     {
       "id": "b000026",
       "kind": "blank",
-      "start_line": 78,
-      "end_line": 78,
+      "start_line": 76,
+      "end_line": 76,
       "raw": "\n"
     },
     {
       "id": "b000027",
       "kind": "paragraph",
-      "start_line": 79,
-      "end_line": 81,
+      "start_line": 77,
+      "end_line": 79,
       "raw": "The default installation prefix is `~/.local/SDK/iiCameraIntegration`. The\nverification workflow stages the package inside `build/install` so all task\noutputs remain in the Workspace. No third-party dependency is downloaded.\n"
     },
     {
       "id": "b000028",
       "kind": "blank",
-      "start_line": 82,
-      "end_line": 82,
+      "start_line": 80,
+      "end_line": 80,
       "raw": "\n"
     },
     {
       "id": "b000029",
       "kind": "heading",
-      "start_line": 83,
-      "end_line": 83,
+      "start_line": 81,
+      "end_line": 81,
       "raw": "## Consume\n",
       "level": 2,
       "title": "Consume"
@@ -274,15 +269,15 @@
     {
       "id": "b000030",
       "kind": "blank",
-      "start_line": 84,
-      "end_line": 84,
+      "start_line": 82,
+      "end_line": 82,
       "raw": "\n"
     },
     {
       "id": "b000031",
       "kind": "fenced_code",
-      "start_line": 85,
-      "end_line": 88,
+      "start_line": 83,
+      "end_line": 86,
       "raw": "```cmake\nfind_package(iiCameraIntegration 0.4 CONFIG REQUIRED)\ntarget_link_libraries(my_app PRIVATE iiCameraIntegration::iiCameraIntegration)\n```\n",
       "language": "cmake",
       "code": "find_package(iiCameraIntegration 0.4 CONFIG REQUIRED)\ntarget_link_libraries(my_app PRIVATE iiCameraIntegration::iiCameraIntegration)\n",
@@ -291,15 +286,15 @@
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 89,
-      "end_line": 89,
+      "start_line": 87,
+      "end_line": 87,
       "raw": "\n"
     },
     {
       "id": "b000033",
       "kind": "fenced_code",
-      "start_line": 90,
-      "end_line": 105,
+      "start_line": 88,
+      "end_line": 103,
       "raw": "```cpp\n#include <iiCameraIntegration/iiCameraIntegration.h>\nusing namespace iiCameraIntegration;\n\nauto cameras = NativeCameraSystem{}.cameras();\nauto optics = rectilinearFieldOfView(36.0, 24.0, 50.0);\nauto info = probeMedia(MediaSource{\"footage.mov\"});\nauto frame = decodeRgbFrame(MediaSource{\"footage.mov\"});\n\nauto camera = PacketCapture::open(MediaSource{\n    .location = \"0:none\", .inputFormat = \"avfoundation\"\n});\nif (camera) {\n    auto packet = camera->read(); // payload, stream index, PTS/DTS and time base\n}\n```\n",
       "language": "cpp",
       "code": "#include <iiCameraIntegration/iiCameraIntegration.h>\nusing namespace iiCameraIntegration;\n\nauto cameras = NativeCameraSystem{}.cameras();\nauto optics = rectilinearFieldOfView(36.0, 24.0, 50.0);\nauto info = probeMedia(MediaSource{\"footage.mov\"});\nauto frame = decodeRgbFrame(MediaSource{\"footage.mov\"});\n\nauto camera = PacketCapture::open(MediaSource{\n    .location = \"0:none\", .inputFormat = \"avfoundation\"\n});\nif (camera) {\n    auto packet = camera->read(); // payload, stream index, PTS/DTS and time base\n}\n",
@@ -308,29 +303,29 @@
     {
       "id": "b000034",
       "kind": "blank",
-      "start_line": 106,
-      "end_line": 106,
+      "start_line": 104,
+      "end_line": 104,
       "raw": "\n"
     },
     {
       "id": "b000035",
       "kind": "paragraph",
-      "start_line": 107,
-      "end_line": 111,
+      "start_line": 105,
+      "end_line": 109,
       "raw": "Device addresses, permissions, and supported pixel formats are provider-specific.\nThe host application owns privacy prompts and must supply its platform camera\nusage descriptions. Enumeration does not request permission or start a session.\nSee [Native adapter](docs/Native.md) and [Media API](docs/Media.md) for platform,\nthreading, and cancellation details.\n"
     },
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 112,
-      "end_line": 112,
+      "start_line": 110,
+      "end_line": 110,
       "raw": "\n"
     },
     {
       "id": "b000037",
       "kind": "heading",
-      "start_line": 113,
-      "end_line": 113,
+      "start_line": 111,
+      "end_line": 111,
       "raw": "## Hardware discovery and pairing\n",
       "level": 2,
       "title": "Hardware discovery and pairing"
@@ -338,15 +333,15 @@
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 114,
-      "end_line": 114,
+      "start_line": 112,
+      "end_line": 112,
       "raw": "\n"
     },
     {
       "id": "b000039",
       "kind": "fenced_code",
-      "start_line": 115,
-      "end_line": 127,
+      "start_line": 113,
+      "end_line": 125,
       "raw": "```cpp\nauto devices = NativeCameraSystem{}.devices();\nauto found = devices.discover();\nif (found && !found->empty()) {\n    auto paired = devices.pair(found->front().id);\n    if (paired) {\n        auto current = paired->status();\n        auto controls = paired->controls();\n        auto released = paired->unpair();\n        // Check every result. Otherwise destruction attempts resource release.\n    }\n}\n```\n",
       "language": "cpp",
       "code": "auto devices = NativeCameraSystem{}.devices();\nauto found = devices.discover();\nif (found && !found->empty()) {\n    auto paired = devices.pair(found->front().id);\n    if (paired) {\n        auto current = paired->status();\n        auto controls = paired->controls();\n        auto released = paired->unpair();\n        // Check every result. Otherwise destruction attempts resource release.\n    }\n}\n",
@@ -355,29 +350,29 @@
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 128,
-      "end_line": 128,
+      "start_line": 126,
+      "end_line": 126,
       "raw": "\n"
     },
     {
       "id": "b000041",
       "kind": "paragraph",
-      "start_line": 129,
-      "end_line": 134,
+      "start_line": 127,
+      "end_line": 132,
       "raw": "Native session pairing requires existing camera authorization and does not start\ncapture. Device authentication/bonding is a distinct requested method; AVFoundation\nreturns `Unsupported` for it. The move-only owner revokes issued control ports\nwhen released, and physical disconnection requires a new pairing. Custom hardware\nproviders use `DeviceCallbacks`. See [Devices](docs/Devices.md) and the current\n[device verification](docs/DeviceVerification.md).\n"
     },
     {
       "id": "b000042",
       "kind": "blank",
-      "start_line": 135,
-      "end_line": 135,
+      "start_line": 133,
+      "end_line": 133,
       "raw": "\n"
     },
     {
       "id": "b000043",
       "kind": "heading",
-      "start_line": 136,
-      "end_line": 136,
+      "start_line": 134,
+      "end_line": 134,
       "raw": "## Photograph processing component\n",
       "level": 2,
       "title": "Photograph processing component"
@@ -385,29 +380,29 @@
     {
       "id": "b000044",
       "kind": "blank",
-      "start_line": 137,
-      "end_line": 137,
+      "start_line": 135,
+      "end_line": 135,
       "raw": "\n"
     },
     {
       "id": "b000045",
       "kind": "paragraph",
-      "start_line": 138,
-      "end_line": 144,
+      "start_line": 136,
+      "end_line": 142,
       "raw": "The separately configured application adapter in `example/ImageProcessing` composes\ncamera core with iiGraphicAdjust 0.6.x. It imports RGB24 with a verified color interpretation, applies EXIF orientation,\ninteger crop, existing development stages, existing resamplers, and histograms.\nUnknown color tags require an explicit source interpretation. Known conflicting\ntransfer/primary tags, ICC input, wide-gamut and HDR transfers are rejected.\nThe FFmpeg decoder now applies supported YUV matrices and full/limited ranges;\nit retains transfer/primary tags rather than silently interpreting every frame as sRGB.\n"
     },
     {
       "id": "b000046",
       "kind": "blank",
-      "start_line": 145,
-      "end_line": 145,
+      "start_line": 143,
+      "end_line": 143,
       "raw": "\n"
     },
     {
       "id": "b000047",
       "kind": "fenced_code",
-      "start_line": 146,
-      "end_line": 150,
+      "start_line": 144,
+      "end_line": 148,
       "raw": "```sh\ncmake -S example/ImageProcessing -B build/image-consumer \\\n  '-DCMAKE_PREFIX_PATH=/path/to/iiCameraIntegration;/path/to/iiGraphicAdjust;/path/to/iiFileProvider'\ncmake --build build/image-consumer --parallel 3\n```\n",
       "language": "sh",
       "code": "cmake -S example/ImageProcessing -B build/image-consumer \\\n  '-DCMAKE_PREFIX_PATH=/path/to/iiCameraIntegration;/path/to/iiGraphicAdjust;/path/to/iiFileProvider'\ncmake --build build/image-consumer --parallel 3\n",
@@ -416,15 +411,15 @@
     {
       "id": "b000048",
       "kind": "blank",
-      "start_line": 151,
-      "end_line": 151,
+      "start_line": 149,
+      "end_line": 149,
       "raw": "\n"
     },
     {
       "id": "b000049",
       "kind": "fenced_code",
-      "start_line": 152,
-      "end_line": 155,
+      "start_line": 150,
+      "end_line": 153,
       "raw": "```cmake\nfind_package(iiCameraImageProcessing 0.4 CONFIG REQUIRED)\ntarget_link_libraries(my_app PRIVATE iiCameraIntegration::ImageProcessing)\n```\n",
       "language": "cmake",
       "code": "find_package(iiCameraImageProcessing 0.4 CONFIG REQUIRED)\ntarget_link_libraries(my_app PRIVATE iiCameraIntegration::ImageProcessing)\n",
@@ -433,43 +428,43 @@
     {
       "id": "b000050",
       "kind": "blank",
-      "start_line": 156,
-      "end_line": 156,
+      "start_line": 154,
+      "end_line": 154,
       "raw": "\n"
     },
     {
       "id": "b000051",
       "kind": "paragraph",
-      "start_line": 157,
-      "end_line": 162,
+      "start_line": 155,
+      "end_line": 160,
       "raw": "The former `IICAMERA_WITH_IMAGE_PROCESSING=ON` option and camera package\ncomponent are no longer supported. Existing users must configure the adapter\nseparately and rebuild. Recording similarly accepts a caller-provided\n`RecordingFilePort`; the separate `example/Media` application composes the\ncamera SDK with iiFileProvider. The old `recordMedia(source, path, options)`\nsignature was removed; consumers must supply a port and rebuild.\n"
     },
     {
       "id": "b000052",
+      "kind": "blank",
+      "start_line": 161,
+      "end_line": 161,
+      "raw": "\n"
+    },
+    {
+      "id": "b000053",
+      "kind": "paragraph",
+      "start_line": 162,
+      "end_line": 162,
+      "raw": "For a synthetic photo processing example with an explicit sRGB interpretation:\n"
+    },
+    {
+      "id": "b000054",
       "kind": "blank",
       "start_line": 163,
       "end_line": 163,
       "raw": "\n"
     },
     {
-      "id": "b000053",
-      "kind": "paragraph",
-      "start_line": 164,
-      "end_line": 164,
-      "raw": "For a synthetic photo processing example with an explicit sRGB interpretation:\n"
-    },
-    {
-      "id": "b000054",
-      "kind": "blank",
-      "start_line": 165,
-      "end_line": 165,
-      "raw": "\n"
-    },
-    {
       "id": "b000055",
       "kind": "fenced_code",
-      "start_line": 166,
-      "end_line": 169,
+      "start_line": 164,
+      "end_line": 167,
       "raw": "```sh\nbuild/image-consumer/iicamera-process lavfi 'color=c=0x404040:size=16x16:rate=10:duration=0.2' \\\n  resources/developed.ppm srgb 1\n```\n",
       "language": "sh",
       "code": "build/image-consumer/iicamera-process lavfi 'color=c=0x404040:size=16x16:rate=10:duration=0.2' \\\n  resources/developed.ppm srgb 1\n",
@@ -478,29 +473,29 @@
     {
       "id": "b000056",
       "kind": "blank",
-      "start_line": 170,
-      "end_line": 170,
+      "start_line": 168,
+      "end_line": 168,
       "raw": "\n"
     },
     {
       "id": "b000057",
       "kind": "paragraph",
-      "start_line": 171,
-      "end_line": 176,
+      "start_line": 169,
+      "end_line": 174,
       "raw": "The output is a real processed PPM frame; it is not evidence of physical photography.\n`iiGraphicAdjust::developRaw()` supplies the separate caller-decoded Bayer sensor\npath with linear-light headroom. See [Image processing](docs/ImageProcessing.md)\nand [photo prerequisite audit](docs/PhotoAudit.md). RAW container decoding,\nphysical RAW capture, ICC conversion and general still-image encoding remain outside\nthis component. The example writes PPM; it does not add a photo encoder to the SDK.\n"
     },
     {
       "id": "b000058",
       "kind": "blank",
-      "start_line": 177,
-      "end_line": 177,
+      "start_line": 175,
+      "end_line": 175,
       "raw": "\n"
     },
     {
       "id": "b000059",
       "kind": "heading",
-      "start_line": 178,
-      "end_line": 178,
+      "start_line": 176,
+      "end_line": 176,
       "raw": "## Inspection tool\n",
       "level": 2,
       "title": "Inspection tool"
@@ -508,29 +503,29 @@
     {
       "id": "b000060",
       "kind": "blank",
-      "start_line": 179,
-      "end_line": 179,
+      "start_line": 177,
+      "end_line": 177,
       "raw": "\n"
     },
     {
       "id": "b000061",
       "kind": "paragraph",
-      "start_line": 180,
-      "end_line": 181,
+      "start_line": 178,
+      "end_line": 179,
       "raw": "Configure the inspection tool as a separate consumer against the installed\ncamera and iiFileProvider packages:\n"
     },
     {
       "id": "b000062",
       "kind": "blank",
-      "start_line": 182,
-      "end_line": 182,
+      "start_line": 180,
+      "end_line": 180,
       "raw": "\n"
     },
     {
       "id": "b000063",
       "kind": "fenced_code",
-      "start_line": 183,
-      "end_line": 191,
+      "start_line": 181,
+      "end_line": 189,
       "raw": "```sh\ncmake -S example/Media -B build/media-consumer -G Ninja \\\n  '-DCMAKE_PREFIX_PATH=/path/to/iiCameraIntegration;/path/to/iiFileProvider'\ncmake --build build/media-consumer --parallel 2\nbuild/media-consumer/iicamera-inspect --catalog\nbuild/media-consumer/iicamera-inspect --cameras\nbuild/media-consumer/iicamera-inspect --probe resources/input.mkv\nbuild/media-consumer/iicamera-inspect --capture avfoundation '0:none' resources/camera.nut nut\n```\n",
       "language": "sh",
       "code": "cmake -S example/Media -B build/media-consumer -G Ninja \\\n  '-DCMAKE_PREFIX_PATH=/path/to/iiCameraIntegration;/path/to/iiFileProvider'\ncmake --build build/media-consumer --parallel 2\nbuild/media-consumer/iicamera-inspect --catalog\nbuild/media-consumer/iicamera-inspect --cameras\nbuild/media-consumer/iicamera-inspect --probe resources/input.mkv\nbuild/media-consumer/iicamera-inspect --capture avfoundation '0:none' resources/camera.nut nut\n",
@@ -539,29 +534,29 @@
     {
       "id": "b000064",
       "kind": "blank",
-      "start_line": 192,
-      "end_line": 192,
+      "start_line": 190,
+      "end_line": 190,
       "raw": "\n"
     },
     {
       "id": "b000065",
       "kind": "paragraph",
-      "start_line": 193,
-      "end_line": 197,
+      "start_line": 191,
+      "end_line": 195,
       "raw": "For an entirely synthetic still capture, use `--frame lavfi\n\"testsrc=size=64x48:rate=10:duration=0.2\" resources/test-pattern.ppm`. This decodes\na real generated frame but provides no physical-camera evidence. `--capture`\nrequires streams that the destination container can remux; pointer-based native\nframe packets such as FFmpeg `wrapped_avframe` require decoding first.\n"
     },
     {
       "id": "b000066",
       "kind": "blank",
-      "start_line": 198,
-      "end_line": 198,
+      "start_line": 196,
+      "end_line": 196,
       "raw": "\n"
     },
     {
       "id": "b000067",
       "kind": "heading",
-      "start_line": 199,
-      "end_line": 199,
+      "start_line": 197,
+      "end_line": 197,
       "raw": "## Distribution\n",
       "level": 2,
       "title": "Distribution"
@@ -569,43 +564,43 @@
     {
       "id": "b000068",
       "kind": "blank",
-      "start_line": 200,
-      "end_line": 200,
+      "start_line": 198,
+      "end_line": 198,
       "raw": "\n"
     },
     {
       "id": "b000069",
       "kind": "paragraph",
-      "start_line": 201,
-      "end_line": 205,
+      "start_line": 199,
+      "end_line": 203,
       "raw": "FFmpeg is an external dependency; its enabled libraries and license are returned\nby `mediaBackendInfo()`. The current host dependency configuration is recorded in\n[Verification](docs/Verification.md). A consumer's distribution must account for\nthe linked dependency configuration. Consult the primary [FFmpeg license\ninformation](https://ffmpeg.org/legal.html). This package does not bundle FFmpeg.\n"
     },
     {
       "id": "b000070",
       "kind": "blank",
-      "start_line": 206,
-      "end_line": 206,
+      "start_line": 204,
+      "end_line": 204,
       "raw": "\n"
     },
     {
       "id": "b000071",
       "kind": "paragraph",
-      "start_line": 207,
-      "end_line": 208,
+      "start_line": 205,
+      "end_line": 206,
       "raw": "See [Architecture](docs/Architecture.md), [Media API](docs/Media.md),\n[Native adapter](docs/Native.md), and [Verification](docs/Verification.md).\n"
     },
     {
       "id": "b000072",
       "kind": "blank",
-      "start_line": 209,
-      "end_line": 209,
+      "start_line": 207,
+      "end_line": 207,
       "raw": "\n"
     },
     {
       "id": "b000073",
       "kind": "heading",
-      "start_line": 210,
-      "end_line": 210,
+      "start_line": 208,
+      "end_line": 208,
       "raw": "## License\n",
       "level": 2,
       "title": "License"
@@ -613,50 +608,50 @@
     {
       "id": "b000074",
       "kind": "blank",
-      "start_line": 211,
-      "end_line": 211,
+      "start_line": 209,
+      "end_line": 209,
       "raw": "\n"
     },
     {
       "id": "b000075",
       "kind": "paragraph",
-      "start_line": 212,
-      "end_line": 212,
+      "start_line": 210,
+      "end_line": 210,
       "raw": "SPDX-License-Identifier: Apache-2.0\n"
     },
     {
       "id": "b000076",
       "kind": "blank",
-      "start_line": 213,
-      "end_line": 213,
+      "start_line": 211,
+      "end_line": 211,
       "raw": "\n"
     },
     {
       "id": "b000077",
       "kind": "paragraph",
-      "start_line": 214,
-      "end_line": 216,
+      "start_line": 212,
+      "end_line": 214,
       "raw": "The original code and documentation in this repository are licensed under the\n[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model\nweights retain their respective licenses.\n"
     },
     {
       "id": "b000078",
       "kind": "blank",
-      "start_line": 217,
-      "end_line": 217,
+      "start_line": 215,
+      "end_line": 215,
       "raw": "\n"
     },
     {
       "id": "b000079",
       "kind": "html",
-      "start_line": 218,
-      "end_line": 218,
+      "start_line": 216,
+      "end_line": 216,
       "raw": "<!-- workspace-docs:readme:start -->\n"
     },
     {
       "id": "b000080",
       "kind": "heading",
-      "start_line": 219,
-      "end_line": 219,
+      "start_line": 217,
+      "end_line": 217,
       "raw": "## Documentation entry points\n",
       "level": 2,
       "title": "Documentation entry points"
@@ -664,15 +659,15 @@
     {
       "id": "b000081",
       "kind": "blank",
-      "start_line": 220,
-      "end_line": 220,
+      "start_line": 218,
+      "end_line": 218,
       "raw": "\n"
     },
     {
       "id": "b000082",
       "kind": "list",
-      "start_line": 221,
-      "end_line": 224,
+      "start_line": 219,
+      "end_line": 222,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -700,8 +695,8 @@
     {
       "id": "b000083",
       "kind": "html",
-      "start_line": 225,
-      "end_line": 225,
+      "start_line": 223,
+      "end_line": 223,
       "raw": "<!-- workspace-docs:readme:end -->\n"
     }
   ],
@@ -720,7 +715,7 @@
       "level": 2,
       "title": "Build and verify",
       "anchor": "build-and-verify",
-      "start_line": 52
+      "start_line": 50
     },
     {
       "block_id": "b000029",
@@ -728,7 +723,7 @@
       "level": 2,
       "title": "Consume",
       "anchor": "consume",
-      "start_line": 83
+      "start_line": 81
     },
     {
       "block_id": "b000037",
@@ -736,7 +731,7 @@
       "level": 2,
       "title": "Hardware discovery and pairing",
       "anchor": "hardware-discovery-and-pairing",
-      "start_line": 113
+      "start_line": 111
     },
     {
       "block_id": "b000043",
@@ -744,7 +739,7 @@
       "level": 2,
       "title": "Photograph processing component",
       "anchor": "photograph-processing-component",
-      "start_line": 136
+      "start_line": 134
     },
     {
       "block_id": "b000059",
@@ -752,7 +747,7 @@
       "level": 2,
       "title": "Inspection tool",
       "anchor": "inspection-tool",
-      "start_line": 178
+      "start_line": 176
     },
     {
       "block_id": "b000067",
@@ -760,7 +755,7 @@
       "level": 2,
       "title": "Distribution",
       "anchor": "distribution",
-      "start_line": 199
+      "start_line": 197
     },
     {
       "block_id": "b000073",
@@ -768,7 +763,7 @@
       "level": 2,
       "title": "License",
       "anchor": "license",
-      "start_line": 210
+      "start_line": 208
     },
     {
       "block_id": "b000080",
@@ -776,42 +771,42 @@
       "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 219
+      "start_line": 217
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
         "block_id": "b000013",
-        "line": 41,
+        "line": 39,
         "text": "The new callback fields change public object layouts. Consumers must rebuild",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000035",
-        "line": 108,
+        "line": 106,
         "text": "The host application owns privacy prompts and must supply its platform camera",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000051",
-        "line": 158,
+        "line": 156,
         "text": "component are no longer supported. Existing users must configure the adapter",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000051",
-        "line": 162,
+        "line": 160,
         "text": "signature was removed; consumers must supply a port and rebuild.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000069",
-        "line": 203,
+        "line": 201,
         "text": "[Verification](docs/Verification.md). A consumer's distribution must account for",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -859,156 +854,115 @@
         "label": "compatibility and complete inspection",
         "target": "docs/Features.md",
         "kind": "relative",
-        "line": 34
+        "line": 32
       },
       {
         "block_id": "b000035",
         "label": "Native adapter",
         "target": "docs/Native.md",
         "kind": "relative",
-        "line": 110
+        "line": 108
       },
       {
         "block_id": "b000035",
         "label": "Media API",
         "target": "docs/Media.md",
         "kind": "relative",
-        "line": 110
+        "line": 108
       },
       {
         "block_id": "b000041",
         "label": "Devices",
         "target": "docs/Devices.md",
         "kind": "relative",
-        "line": 133
+        "line": 131
       },
       {
         "block_id": "b000041",
         "label": "device verification",
         "target": "docs/DeviceVerification.md",
         "kind": "relative",
-        "line": 134
+        "line": 132
       },
       {
         "block_id": "b000057",
         "label": "Image processing",
         "target": "docs/ImageProcessing.md",
         "kind": "relative",
-        "line": 173
+        "line": 171
       },
       {
         "block_id": "b000057",
         "label": "photo prerequisite audit",
         "target": "docs/PhotoAudit.md",
         "kind": "relative",
-        "line": 174
+        "line": 172
       },
       {
         "block_id": "b000069",
         "label": "Verification",
         "target": "docs/Verification.md",
         "kind": "relative",
-        "line": 203
+        "line": 201
       },
       {
         "block_id": "b000071",
         "label": "Architecture",
         "target": "docs/Architecture.md",
         "kind": "relative",
-        "line": 207
+        "line": 205
       },
       {
         "block_id": "b000071",
         "label": "Media API",
         "target": "docs/Media.md",
         "kind": "relative",
-        "line": 207
+        "line": 205
       },
       {
         "block_id": "b000071",
         "label": "Native adapter",
         "target": "docs/Native.md",
         "kind": "relative",
-        "line": 208
+        "line": 206
       },
       {
         "block_id": "b000071",
         "label": "Verification",
         "target": "docs/Verification.md",
         "kind": "relative",
-        "line": 208
+        "line": 206
       },
       {
         "block_id": "b000077",
         "label": "Apache License 2.0",
         "target": "LICENSE",
         "kind": "relative",
-        "line": 215
+        "line": 213
       },
       {
         "block_id": "b000082",
         "label": "AGENT.md",
         "target": "AGENT.md",
         "kind": "relative",
-        "line": 222
+        "line": 220
       },
       {
         "block_id": "b000082",
         "label": "documentation index",
         "target": "docs/README.md",
         "kind": "relative",
-        "line": 223
+        "line": 221
       },
       {
         "block_id": "b000082",
         "label": "agent index",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 224
+        "line": 222
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000009",
-        "columns": [
-          "Requirement",
-          "API",
-          "Implemented behavior"
-        ],
-        "rows": [
-          [
-            "Camera metadata",
-            "`CameraInfo`, `SensorInfo`, `LensInfo`, `CameraFormat`",
-            "Device identity, sensor/lens fields, format/frame-rate capabilities, active format, controls, and provider extension metadata. Unknown measurements remain optional."
-          ],
-          [
-            "Bulk feature inspection",
-            "`ControlPort::queryAll`, `CameraDeviceSystem::features`, `NativeCameraSystem::features`, `CameraPairing::features`",
-            "Single-device or all-device reports with capabilities, current values, native/vendor features and per-item errors; metadata-only mode avoids current-value reads."
-          ],
-          [
-            "Lens, field of view, variable aperture",
-            "`ControlPort`, `ControlCapability`, `ControlCommand`",
-            "Typed read/write commands with supported units, ranges, steps, modes, and identifiers. Rejects unsupported/read-only controls before dispatch. Includes rectilinear optical conversion functions."
-          ],
-          [
-            "Camera media capture",
-            "`PacketCapture`, `decodeRgbFrame`, `recordMedia`",
-            "FFmpeg device/file/network input, timestamped stream packets, decoded RGB still frames, and bounded recordings by remuxing compatible streams."
-          ],
-          [
-            "Codec/format recognition",
-            "`codecCatalog`, `formatCatalog`, `probeMedia`, `probeMediaBytes`",
-            "All codec descriptors and input/output formats registered in the linked FFmpeg build. Content probing identifies container and each stream codec independently of its extension; codec identity is separate from decoder/encoder availability."
-          ],
-          [
-            "Hardware discovery and pairing",
-            "`CameraDeviceSystem`, `CameraPairing`, `NativeCameraSystem::devices/pair`",
-            "Validated discovery snapshots, exact-ID session pairing, ready/disconnected/unpaired status, revocable controls and explicit/RAII release. Apple pairing attaches actual camera input to a stopped session; hardware authentication requires a separate provider."
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

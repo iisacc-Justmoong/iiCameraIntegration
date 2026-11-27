@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "6a5a4ae8ffb0e990170f3a0fecf9cdbbec78856b6ebfb0c04a66f9a9c76a7db2",
-    "bytes": 1673,
-    "line_count": 27,
+    "sha256": "db112fca435f70325bb05f649a788cecc36a2a6f54a61f373bb8432edbbee138",
+    "bytes": 1956,
+    "line_count": 25,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -77,90 +77,103 @@
     },
     {
       "id": "b000008",
-      "kind": "table",
       "start_line": 8,
-      "end_line": 26,
-      "raw": "| Document | Agent JSON |\n| --- | --- |\n| [`AGENT.md`](../AGENT.md) | [JSON](entrypoints/AGENT.agent.json) |\n| [`README.md`](../README.md) | [JSON](entrypoints/README.agent.json) |\n| [`docs/Architecture.md`](Architecture.md) | [JSON](Architecture.agent.json) |\n| [`docs/DeviceVerification.md`](DeviceVerification.md) | [JSON](DeviceVerification.agent.json) |\n| [`docs/Devices.md`](Devices.md) | [JSON](Devices.agent.json) |\n| [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md) | [JSON](FILE_PROVIDER.agent.json) |\n| [`docs/FeatureVerification.md`](FeatureVerification.md) | [JSON](FeatureVerification.agent.json) |\n| [`docs/Features.md`](Features.md) | [JSON](Features.agent.json) |\n| [`docs/ImageProcessing.md`](ImageProcessing.md) | [JSON](ImageProcessing.agent.json) |\n| [`docs/Media.md`](Media.md) | [JSON](Media.agent.json) |\n| [`docs/Native.md`](Native.md) | [JSON](Native.agent.json) |\n| [`docs/PackageName.md`](PackageName.md) | [JSON](PackageName.agent.json) |\n| [`docs/PhotoAudit.md`](PhotoAudit.md) | [JSON](PhotoAudit.agent.json) |\n| [`docs/Verification.md`](Verification.md) | [JSON](Verification.agent.json) |\n| [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md) | [JSON](WindowsBuildAndRun.agent.json) |\n| [`docs/documentation-structure.md`](documentation-structure.md) | [JSON](documentation-structure.agent.json) |\n| [`example/README.md`](../example/README.md) | [JSON](mirrors/example/README.agent.json) |\n",
-      "columns": [
-        "Document",
-        "Agent JSON"
-      ],
-      "rows": [
-        [
-          "[`AGENT.md`](../AGENT.md)",
-          "[JSON](entrypoints/AGENT.agent.json)"
-        ],
-        [
-          "[`README.md`](../README.md)",
-          "[JSON](entrypoints/README.agent.json)"
-        ],
-        [
-          "[`docs/Architecture.md`](Architecture.md)",
-          "[JSON](Architecture.agent.json)"
-        ],
-        [
-          "[`docs/DeviceVerification.md`](DeviceVerification.md)",
-          "[JSON](DeviceVerification.agent.json)"
-        ],
-        [
-          "[`docs/Devices.md`](Devices.md)",
-          "[JSON](Devices.agent.json)"
-        ],
-        [
-          "[`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md)",
-          "[JSON](FILE_PROVIDER.agent.json)"
-        ],
-        [
-          "[`docs/FeatureVerification.md`](FeatureVerification.md)",
-          "[JSON](FeatureVerification.agent.json)"
-        ],
-        [
-          "[`docs/Features.md`](Features.md)",
-          "[JSON](Features.agent.json)"
-        ],
-        [
-          "[`docs/ImageProcessing.md`](ImageProcessing.md)",
-          "[JSON](ImageProcessing.agent.json)"
-        ],
-        [
-          "[`docs/Media.md`](Media.md)",
-          "[JSON](Media.agent.json)"
-        ],
-        [
-          "[`docs/Native.md`](Native.md)",
-          "[JSON](Native.agent.json)"
-        ],
-        [
-          "[`docs/PackageName.md`](PackageName.md)",
-          "[JSON](PackageName.agent.json)"
-        ],
-        [
-          "[`docs/PhotoAudit.md`](PhotoAudit.md)",
-          "[JSON](PhotoAudit.agent.json)"
-        ],
-        [
-          "[`docs/Verification.md`](Verification.md)",
-          "[JSON](Verification.agent.json)"
-        ],
-        [
-          "[`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md)",
-          "[JSON](WindowsBuildAndRun.agent.json)"
-        ],
-        [
-          "[`docs/documentation-structure.md`](documentation-structure.md)",
-          "[JSON](documentation-structure.agent.json)"
-        ],
-        [
-          "[`example/README.md`](../example/README.md)",
-          "[JSON](mirrors/example/README.agent.json)"
-        ]
+      "end_line": 24,
+      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)\n- Document: [`docs/DeviceVerification.md`](DeviceVerification.md); Agent JSON: [JSON](DeviceVerification.agent.json)\n- Document: [`docs/Devices.md`](Devices.md); Agent JSON: [JSON](Devices.agent.json)\n- Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)\n- Document: [`docs/FeatureVerification.md`](FeatureVerification.md); Agent JSON: [JSON](FeatureVerification.agent.json)\n- Document: [`docs/Features.md`](Features.md); Agent JSON: [JSON](Features.agent.json)\n- Document: [`docs/ImageProcessing.md`](ImageProcessing.md); Agent JSON: [JSON](ImageProcessing.agent.json)\n- Document: [`docs/Media.md`](Media.md); Agent JSON: [JSON](Media.agent.json)\n- Document: [`docs/Native.md`](Native.md); Agent JSON: [JSON](Native.agent.json)\n- Document: [`docs/PackageName.md`](PackageName.md); Agent JSON: [JSON](PackageName.agent.json)\n- Document: [`docs/PhotoAudit.md`](PhotoAudit.md); Agent JSON: [JSON](PhotoAudit.agent.json)\n- Document: [`docs/Verification.md`](Verification.md); Agent JSON: [JSON](Verification.agent.json)\n- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n- Document: [`example/README.md`](../example/README.md); Agent JSON: [JSON](Mirrors/Example/README.agent.json)\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/DeviceVerification.md`](DeviceVerification.md); Agent JSON: [JSON](DeviceVerification.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Devices.md`](Devices.md); Agent JSON: [JSON](Devices.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/FeatureVerification.md`](FeatureVerification.md); Agent JSON: [JSON](FeatureVerification.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Features.md`](Features.md); Agent JSON: [JSON](Features.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/ImageProcessing.md`](ImageProcessing.md); Agent JSON: [JSON](ImageProcessing.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Media.md`](Media.md); Agent JSON: [JSON](Media.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Native.md`](Native.md); Agent JSON: [JSON](Native.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/PackageName.md`](PackageName.md); Agent JSON: [JSON](PackageName.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/PhotoAudit.md`](PhotoAudit.md); Agent JSON: [JSON](PhotoAudit.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Verification.md`](Verification.md); Agent JSON: [JSON](Verification.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`example/README.md`](../example/README.md); Agent JSON: [JSON](Mirrors/Example/README.agent.json)",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000009",
       "kind": "html",
-      "start_line": 27,
-      "end_line": 27,
+      "start_line": 25,
+      "end_line": 25,
       "raw": "<!-- workspace-docs:document-map:end -->\n"
     }
   ],
@@ -191,319 +204,241 @@
         "label": "`AGENT.md`",
         "target": "../AGENT.md",
         "kind": "relative",
-        "line": 10
+        "line": 8
       },
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "entrypoints/AGENT.agent.json",
+        "target": "Entrypoints/AGENT.agent.json",
         "kind": "relative",
-        "line": 10
+        "line": 8
       },
       {
         "block_id": "b000008",
         "label": "`README.md`",
         "target": "../README.md",
         "kind": "relative",
-        "line": 11
+        "line": 9
       },
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "entrypoints/README.agent.json",
+        "target": "Entrypoints/README.agent.json",
         "kind": "relative",
-        "line": 11
+        "line": 9
       },
       {
         "block_id": "b000008",
         "label": "`docs/Architecture.md`",
         "target": "Architecture.md",
         "kind": "relative",
-        "line": 12
+        "line": 10
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Architecture.agent.json",
         "kind": "relative",
-        "line": 12
+        "line": 10
       },
       {
         "block_id": "b000008",
         "label": "`docs/DeviceVerification.md`",
         "target": "DeviceVerification.md",
         "kind": "relative",
-        "line": 13
+        "line": 11
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "DeviceVerification.agent.json",
         "kind": "relative",
-        "line": 13
+        "line": 11
       },
       {
         "block_id": "b000008",
         "label": "`docs/Devices.md`",
         "target": "Devices.md",
         "kind": "relative",
-        "line": 14
+        "line": 12
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Devices.agent.json",
         "kind": "relative",
-        "line": 14
+        "line": 12
       },
       {
         "block_id": "b000008",
         "label": "`docs/FILE_PROVIDER.md`",
         "target": "FILE_PROVIDER.md",
         "kind": "relative",
-        "line": 15
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "FILE_PROVIDER.agent.json",
         "kind": "relative",
-        "line": 15
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "`docs/FeatureVerification.md`",
         "target": "FeatureVerification.md",
         "kind": "relative",
-        "line": 16
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "FeatureVerification.agent.json",
         "kind": "relative",
-        "line": 16
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "`docs/Features.md`",
         "target": "Features.md",
         "kind": "relative",
-        "line": 17
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Features.agent.json",
         "kind": "relative",
-        "line": 17
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "`docs/ImageProcessing.md`",
         "target": "ImageProcessing.md",
         "kind": "relative",
-        "line": 18
+        "line": 16
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "ImageProcessing.agent.json",
         "kind": "relative",
-        "line": 18
+        "line": 16
       },
       {
         "block_id": "b000008",
         "label": "`docs/Media.md`",
         "target": "Media.md",
         "kind": "relative",
-        "line": 19
+        "line": 17
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Media.agent.json",
         "kind": "relative",
-        "line": 19
+        "line": 17
       },
       {
         "block_id": "b000008",
         "label": "`docs/Native.md`",
         "target": "Native.md",
         "kind": "relative",
-        "line": 20
+        "line": 18
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Native.agent.json",
         "kind": "relative",
-        "line": 20
+        "line": 18
       },
       {
         "block_id": "b000008",
         "label": "`docs/PackageName.md`",
         "target": "PackageName.md",
         "kind": "relative",
-        "line": 21
+        "line": 19
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PackageName.agent.json",
         "kind": "relative",
-        "line": 21
+        "line": 19
       },
       {
         "block_id": "b000008",
         "label": "`docs/PhotoAudit.md`",
         "target": "PhotoAudit.md",
         "kind": "relative",
-        "line": 22
+        "line": 20
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PhotoAudit.agent.json",
         "kind": "relative",
-        "line": 22
+        "line": 20
       },
       {
         "block_id": "b000008",
         "label": "`docs/Verification.md`",
         "target": "Verification.md",
         "kind": "relative",
-        "line": 23
+        "line": 21
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Verification.agent.json",
         "kind": "relative",
-        "line": 23
+        "line": 21
       },
       {
         "block_id": "b000008",
         "label": "`docs/WindowsBuildAndRun.md`",
         "target": "WindowsBuildAndRun.md",
         "kind": "relative",
-        "line": 24
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "WindowsBuildAndRun.agent.json",
         "kind": "relative",
-        "line": 24
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "`docs/documentation-structure.md`",
         "target": "documentation-structure.md",
         "kind": "relative",
-        "line": 25
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "documentation-structure.agent.json",
         "kind": "relative",
-        "line": 25
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "`example/README.md`",
         "target": "../example/README.md",
         "kind": "relative",
-        "line": 26
+        "line": 24
       },
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "mirrors/example/README.agent.json",
+        "target": "Mirrors/Example/README.agent.json",
         "kind": "relative",
-        "line": 26
+        "line": 24
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000008",
-        "columns": [
-          "Document",
-          "Agent JSON"
-        ],
-        "rows": [
-          [
-            "[`AGENT.md`](../AGENT.md)",
-            "[JSON](entrypoints/AGENT.agent.json)"
-          ],
-          [
-            "[`README.md`](../README.md)",
-            "[JSON](entrypoints/README.agent.json)"
-          ],
-          [
-            "[`docs/Architecture.md`](Architecture.md)",
-            "[JSON](Architecture.agent.json)"
-          ],
-          [
-            "[`docs/DeviceVerification.md`](DeviceVerification.md)",
-            "[JSON](DeviceVerification.agent.json)"
-          ],
-          [
-            "[`docs/Devices.md`](Devices.md)",
-            "[JSON](Devices.agent.json)"
-          ],
-          [
-            "[`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md)",
-            "[JSON](FILE_PROVIDER.agent.json)"
-          ],
-          [
-            "[`docs/FeatureVerification.md`](FeatureVerification.md)",
-            "[JSON](FeatureVerification.agent.json)"
-          ],
-          [
-            "[`docs/Features.md`](Features.md)",
-            "[JSON](Features.agent.json)"
-          ],
-          [
-            "[`docs/ImageProcessing.md`](ImageProcessing.md)",
-            "[JSON](ImageProcessing.agent.json)"
-          ],
-          [
-            "[`docs/Media.md`](Media.md)",
-            "[JSON](Media.agent.json)"
-          ],
-          [
-            "[`docs/Native.md`](Native.md)",
-            "[JSON](Native.agent.json)"
-          ],
-          [
-            "[`docs/PackageName.md`](PackageName.md)",
-            "[JSON](PackageName.agent.json)"
-          ],
-          [
-            "[`docs/PhotoAudit.md`](PhotoAudit.md)",
-            "[JSON](PhotoAudit.agent.json)"
-          ],
-          [
-            "[`docs/Verification.md`](Verification.md)",
-            "[JSON](Verification.agent.json)"
-          ],
-          [
-            "[`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md)",
-            "[JSON](WindowsBuildAndRun.agent.json)"
-          ],
-          [
-            "[`docs/documentation-structure.md`](documentation-structure.md)",
-            "[JSON](documentation-structure.agent.json)"
-          ],
-          [
-            "[`example/README.md`](../example/README.md)",
-            "[JSON](mirrors/example/README.agent.json)"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

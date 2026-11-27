@@ -202,17 +202,15 @@ exclusive-camera policy where required. Physical changes can still occur after
 the SDK's preflight check, so the provider must validate the device again during
 resource acquisition and hardware control.
 
-| Condition | Result |
-| --- | --- |
-| Invalid caller ID, method, or factory information/callbacks | `InvalidArgument` |
-| Missing discovery/pair callback or unavailable native backend | `Unavailable` |
-| Unknown or disconnected requested device | `NotFound` |
-| Invalid provider discovery/returned pairing identity, method, or ready state | `BackendFailure` |
-| Unsupported device bonding | `Unsupported` from that provider |
-| Missing native camera privacy permission | `PermissionDenied` |
-| Escaped port after successful unpair or owner destruction | `Cancelled` for an otherwise valid operation |
-| Provider error | Original error code, message, and native code retained |
-| Provider exception | `BackendFailure` |
+- Condition: Invalid caller ID, method, or factory information/callbacks; Result: `InvalidArgument`
+- Condition: Missing discovery/pair callback or unavailable native backend; Result: `Unavailable`
+- Condition: Unknown or disconnected requested device; Result: `NotFound`
+- Condition: Invalid provider discovery/returned pairing identity, method, or ready state; Result: `BackendFailure`
+- Condition: Unsupported device bonding; Result: `Unsupported` from that provider
+- Condition: Missing native camera privacy permission; Result: `PermissionDenied`
+- Condition: Escaped port after successful unpair or owner destruction; Result: `Cancelled` for an otherwise valid operation
+- Condition: Provider error; Result: Original error code, message, and native code retained
+- Condition: Provider exception; Result: `BackendFailure`
 
 The discovery, pairing, lifecycle, controls, failures, concurrency, and validation
 tests use independent artificial providers and counters. They verify ownership,

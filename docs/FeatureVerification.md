@@ -4,13 +4,11 @@ Verification date: 2026-10-13, Asia/Seoul. The source and public ABI version is
 0.4.0. Runtime checks use macOS arm64, AppleClang 21 and the installed FFmpeg
 63.1.102 family. The portable SDK and adapters have no Qt dependency.
 
-| Host configuration | Passing CTest cases | Independent staged-package consumer |
-| --- | ---: | ---: |
-| Release shared, native + FFmpeg + existing optional photo component | 35/35 | 1/1, including photo component |
-| Release static, native + FFmpeg | 28/28 | 1/1 |
-| Release static, native/media-disabled core | 23/23 | 1/1 |
-| Debug shared, native + FFmpeg, ASan + UBSan | 28/28 | 1/1 |
-| Actual local installation, native + FFmpeg Core | Separately built and installed | 1/1 |
+- Host configuration: Release shared, native + FFmpeg + existing optional photo component; Passing CTest cases: 35/35; Independent staged-package consumer: 1/1, including photo component
+- Host configuration: Release static, native + FFmpeg; Passing CTest cases: 28/28; Independent staged-package consumer: 1/1
+- Host configuration: Release static, native/media-disabled core; Passing CTest cases: 23/23; Independent staged-package consumer: 1/1
+- Host configuration: Debug shared, native + FFmpeg, ASan + UBSan; Passing CTest cases: 28/28; Independent staged-package consumer: 1/1
+- Host configuration: Actual local installation, native + FFmpeg Core; Passing CTest cases: Separately built and installed; Independent staged-package consumer: 1/1
 
 The four regression suites contain 114 test executions with no failures. Counts
 include optional artificial V4L2 and Camera2 driver fixtures, compiled against
@@ -28,14 +26,12 @@ compound values, read-only flags, partial payload failure, step rejection and
 unplug. Camera2 fixtures check sensor/lens/output metadata, all vendor tags,
 permission failure, no metadata-triggered opening, disconnect and release.
 
-| Target adapter | Compilation / artifact evidence | Hardware/runtime evidence |
-| --- | --- | --- |
-| macOS AVFoundation | Shared/static and instrumented execution on the host | Read-only discovery returns zero cameras; authorization stays NotDetermined |
-| Linux x86_64 V4L2 | Full shared library and inspection-tool cross build | No Linux runtime or physical-camera test |
-| Windows x86_64 Media Foundation | Full DLL/import library and inspection EXE cross build | No Windows runtime or physical-camera test |
-| iOS arm64 AVFoundation | Full CMake static-library cross build, iOS 17 deployment with the installed iOS 27 SDK | No iPhone/iPad execution |
-| Mac Catalyst arm64 AVFoundation | Native adapter compiles against the installed SDK with a Catalyst 17 target | No linked Catalyst product/runtime test |
-| Android Camera2 | Source compiles against official Camera2/JNI/native-window headers; artificial NDK fixture executes on the host | No full Android NDK package link or physical-device execution |
+- Target adapter: macOS AVFoundation; Compilation / artifact evidence: Shared/static and instrumented execution on the host; Hardware/runtime evidence: Read-only discovery returns zero cameras; authorization stays NotDetermined
+- Target adapter: Linux x86_64 V4L2; Compilation / artifact evidence: Full shared library and inspection-tool cross build; Hardware/runtime evidence: No Linux runtime or physical-camera test
+- Target adapter: Windows x86_64 Media Foundation; Compilation / artifact evidence: Full DLL/import library and inspection EXE cross build; Hardware/runtime evidence: No Windows runtime or physical-camera test
+- Target adapter: iOS arm64 AVFoundation; Compilation / artifact evidence: Full CMake static-library cross build, iOS 17 deployment with the installed iOS 27 SDK; Hardware/runtime evidence: No iPhone/iPad execution
+- Target adapter: Mac Catalyst arm64 AVFoundation; Compilation / artifact evidence: Native adapter compiles against the installed SDK with a Catalyst 17 target; Hardware/runtime evidence: No linked Catalyst product/runtime test
+- Target adapter: Android Camera2; Compilation / artifact evidence: Source compiles against official Camera2/JNI/native-window headers; artificial NDK fixture executes on the host; Hardware/runtime evidence: No full Android NDK package link or physical-device execution
 
 Linux/Windows cross builds use the official Zig 0.15.2 distribution verified
 against its published SHA-256. Zig's bundled libc++ enables the removed legacy

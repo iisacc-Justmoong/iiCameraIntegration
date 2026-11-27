@@ -5,23 +5,21 @@
 
 Markdown is the maintained human source. Agent JSON is a structured, source-traceable projection.
 
-| Document | Agent JSON |
-| --- | --- |
-| [`AGENT.md`](../AGENT.md) | [JSON](entrypoints/AGENT.agent.json) |
-| [`README.md`](../README.md) | [JSON](entrypoints/README.agent.json) |
-| [`docs/Architecture.md`](Architecture.md) | [JSON](Architecture.agent.json) |
-| [`docs/DeviceVerification.md`](DeviceVerification.md) | [JSON](DeviceVerification.agent.json) |
-| [`docs/Devices.md`](Devices.md) | [JSON](Devices.agent.json) |
-| [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md) | [JSON](FILE_PROVIDER.agent.json) |
-| [`docs/FeatureVerification.md`](FeatureVerification.md) | [JSON](FeatureVerification.agent.json) |
-| [`docs/Features.md`](Features.md) | [JSON](Features.agent.json) |
-| [`docs/ImageProcessing.md`](ImageProcessing.md) | [JSON](ImageProcessing.agent.json) |
-| [`docs/Media.md`](Media.md) | [JSON](Media.agent.json) |
-| [`docs/Native.md`](Native.md) | [JSON](Native.agent.json) |
-| [`docs/PackageName.md`](PackageName.md) | [JSON](PackageName.agent.json) |
-| [`docs/PhotoAudit.md`](PhotoAudit.md) | [JSON](PhotoAudit.agent.json) |
-| [`docs/Verification.md`](Verification.md) | [JSON](Verification.agent.json) |
-| [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md) | [JSON](WindowsBuildAndRun.agent.json) |
-| [`docs/documentation-structure.md`](documentation-structure.md) | [JSON](documentation-structure.agent.json) |
-| [`example/README.md`](../example/README.md) | [JSON](mirrors/example/README.agent.json) |
+- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)
+- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)
+- Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)
+- Document: [`docs/DeviceVerification.md`](DeviceVerification.md); Agent JSON: [JSON](DeviceVerification.agent.json)
+- Document: [`docs/Devices.md`](Devices.md); Agent JSON: [JSON](Devices.agent.json)
+- Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)
+- Document: [`docs/FeatureVerification.md`](FeatureVerification.md); Agent JSON: [JSON](FeatureVerification.agent.json)
+- Document: [`docs/Features.md`](Features.md); Agent JSON: [JSON](Features.agent.json)
+- Document: [`docs/ImageProcessing.md`](ImageProcessing.md); Agent JSON: [JSON](ImageProcessing.agent.json)
+- Document: [`docs/Media.md`](Media.md); Agent JSON: [JSON](Media.agent.json)
+- Document: [`docs/Native.md`](Native.md); Agent JSON: [JSON](Native.agent.json)
+- Document: [`docs/PackageName.md`](PackageName.md); Agent JSON: [JSON](PackageName.agent.json)
+- Document: [`docs/PhotoAudit.md`](PhotoAudit.md); Agent JSON: [JSON](PhotoAudit.agent.json)
+- Document: [`docs/Verification.md`](Verification.md); Agent JSON: [JSON](Verification.agent.json)
+- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)
+- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)
+- Document: [`example/README.md`](../example/README.md); Agent JSON: [JSON](Mirrors/Example/README.agent.json)
 <!-- workspace-docs:document-map:end -->
