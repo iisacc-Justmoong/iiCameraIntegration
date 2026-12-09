@@ -124,3 +124,12 @@ and optical calls through the installed CMake target. These checks do not establ
 permission to a physical camera, successful hardware control, or a real capture. Native
 device and media-provider checks must report their actual available platform,
 dependencies, and devices separately.
+
+설치된 CMake 패키지는 공통 기반인 iiSDKCore 0.20의 `Contracts` 구성 요소를 공개 의존성으로 제공한다.
+
+---
+수정: Codex (GPT-6) · 2026-12-10 00:20 KST · 라이선스 충돌 및 공통 기반 의존성 동기화
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T00:20:01+09:00 | 라이선스 충돌 및 공통 기반 의존성 동기화.
