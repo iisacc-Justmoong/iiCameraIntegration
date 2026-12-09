@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Devices.md",
-    "sha256": "104b92bf9ee7870ee42ebf5596fecf50ef2c1c4198aa84b32c052a7205556c31",
-    "bytes": 10929,
-    "line_count": 225,
+    "sha256": "1ffd37925c440a6d93288bcc10e62a08db006dbe595524e327853b523bf574a7",
+    "bytes": 11036,
+    "line_count": 223,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -362,65 +362,70 @@
     },
     {
       "id": "b000047",
-      "kind": "table",
       "start_line": 205,
-      "end_line": 215,
-      "raw": "| Condition | Result |\n| --- | --- |\n| Invalid caller ID, method, or factory information/callbacks | `InvalidArgument` |\n| Missing discovery/pair callback or unavailable native backend | `Unavailable` |\n| Unknown or disconnected requested device | `NotFound` |\n| Invalid provider discovery/returned pairing identity, method, or ready state | `BackendFailure` |\n| Unsupported device bonding | `Unsupported` from that provider |\n| Missing native camera privacy permission | `PermissionDenied` |\n| Escaped port after successful unpair or owner destruction | `Cancelled` for an otherwise valid operation |\n| Provider error | Original error code, message, and native code retained |\n| Provider exception | `BackendFailure` |\n",
-      "columns": [
-        "Condition",
-        "Result"
-      ],
-      "rows": [
-        [
-          "Invalid caller ID, method, or factory information/callbacks",
-          "`InvalidArgument`"
-        ],
-        [
-          "Missing discovery/pair callback or unavailable native backend",
-          "`Unavailable`"
-        ],
-        [
-          "Unknown or disconnected requested device",
-          "`NotFound`"
-        ],
-        [
-          "Invalid provider discovery/returned pairing identity, method, or ready state",
-          "`BackendFailure`"
-        ],
-        [
-          "Unsupported device bonding",
-          "`Unsupported` from that provider"
-        ],
-        [
-          "Missing native camera privacy permission",
-          "`PermissionDenied`"
-        ],
-        [
-          "Escaped port after successful unpair or owner destruction",
-          "`Cancelled` for an otherwise valid operation"
-        ],
-        [
-          "Provider error",
-          "Original error code, message, and native code retained"
-        ],
-        [
-          "Provider exception",
-          "`BackendFailure`"
-        ]
+      "end_line": 213,
+      "raw": "- Condition: Invalid caller ID, method, or factory information/callbacks; Result: `InvalidArgument`\n- Condition: Missing discovery/pair callback or unavailable native backend; Result: `Unavailable`\n- Condition: Unknown or disconnected requested device; Result: `NotFound`\n- Condition: Invalid provider discovery/returned pairing identity, method, or ready state; Result: `BackendFailure`\n- Condition: Unsupported device bonding; Result: `Unsupported` from that provider\n- Condition: Missing native camera privacy permission; Result: `PermissionDenied`\n- Condition: Escaped port after successful unpair or owner destruction; Result: `Cancelled` for an otherwise valid operation\n- Condition: Provider error; Result: Original error code, message, and native code retained\n- Condition: Provider exception; Result: `BackendFailure`\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Condition: Invalid caller ID, method, or factory information/callbacks; Result: `InvalidArgument`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Condition: Missing discovery/pair callback or unavailable native backend; Result: `Unavailable`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Condition: Unknown or disconnected requested device; Result: `NotFound`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Condition: Invalid provider discovery/returned pairing identity, method, or ready state; Result: `BackendFailure`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Condition: Unsupported device bonding; Result: `Unsupported` from that provider",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Condition: Missing native camera privacy permission; Result: `PermissionDenied`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Condition: Escaped port after successful unpair or owner destruction; Result: `Cancelled` for an otherwise valid operation",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Condition: Provider error; Result: Original error code, message, and native code retained",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Condition: Provider exception; Result: `BackendFailure`",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000048",
       "kind": "blank",
-      "start_line": 216,
-      "end_line": 216,
+      "start_line": 214,
+      "end_line": 214,
       "raw": "\n"
     },
     {
       "id": "b000049",
       "kind": "paragraph",
-      "start_line": 217,
-      "end_line": 225,
+      "start_line": 215,
+      "end_line": 223,
       "raw": "The discovery, pairing, lifecycle, controls, failures, concurrency, and validation\ntests use independent artificial providers and counters. They verify ownership,\ndispatch order, malformed input rejection, revocation, retry, and session\nserialization. The concurrency case also pauses an active provider query with a\nbounded condition-variable wait while another thread calls `unpair()`. It checks\nthat resource release cannot enter before the query exits, that the resulting\norder is query exit followed by unpair, and that the escaped port cannot dispatch\nanother query after release. These fixtures are not evidence of actual hardware discovery,\ndevice authentication, or physical camera operation.\n"
     }
   ],
@@ -549,53 +554,7 @@
         "line": 74
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000047",
-        "columns": [
-          "Condition",
-          "Result"
-        ],
-        "rows": [
-          [
-            "Invalid caller ID, method, or factory information/callbacks",
-            "`InvalidArgument`"
-          ],
-          [
-            "Missing discovery/pair callback or unavailable native backend",
-            "`Unavailable`"
-          ],
-          [
-            "Unknown or disconnected requested device",
-            "`NotFound`"
-          ],
-          [
-            "Invalid provider discovery/returned pairing identity, method, or ready state",
-            "`BackendFailure`"
-          ],
-          [
-            "Unsupported device bonding",
-            "`Unsupported` from that provider"
-          ],
-          [
-            "Missing native camera privacy permission",
-            "`PermissionDenied`"
-          ],
-          [
-            "Escaped port after successful unpair or owner destruction",
-            "`Cancelled` for an otherwise valid operation"
-          ],
-          [
-            "Provider error",
-            "Original error code, message, and native code retained"
-          ],
-          [
-            "Provider exception",
-            "`BackendFailure`"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

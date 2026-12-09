@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Features.md",
-    "sha256": "ffe6287d4b9cd78db1103067693353b8ffe44e61b9949360d33bb15f73b69dd3",
-    "bytes": 8960,
-    "line_count": 139,
+    "sha256": "f5391b9c43c6d23d80e9bb9a2169bc3d4c0edb530423fe49a2d9e28fb23f4829",
+    "bytes": 9218,
+    "line_count": 137,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -70,95 +70,83 @@
     },
     {
       "id": "b000007",
-      "kind": "table",
       "start_line": 9,
-      "end_line": 16,
-      "raw": "| Platform | Adapter | Reported capabilities | Session and controls |\n| --- | --- | --- | --- |\n| macOS | AVFoundation | OS-visible built-in, external/USB, virtual, Continuity and Desk View cameras; formats/rates, color spaces, autofocus systems, photo dimensions, flash/torch and focus/exposure-point support | Input attached to a stopped session; supported focus/exposure/white-balance modes and torch |\n| iOS / Mac Catalyst / tvOS | AVFoundation | Wide/ultrawide/telephoto, TrueDepth, dual/triple, LiDAR and external devices where exposed; mobile depth, HDR, stabilization and constituent metadata | Device-supported zoom, lens position, aperture, ISO, exposure duration/compensation; capture not started |\n| Linux | V4L2 | Capture and multi-planar nodes: USB/UVC, platform/CSI, capture cards, loopback; formats/sizes/rates, driver/bus identity, active format and standard/private/compound controls | Open descriptor without streaming; current ranges/steps/flags and standard control read/write mappings |\n| Windows desktop | Media Foundation | Symbolic links, all exposed video media types and presentation/stream/media-type attributes; all seven IAMCameraControl and ten IAMVideoProcAmp properties where supported | Unstarted media source; owned COM MTA worker accepts calls from STA and other threads |\n| Android API 24+ | Camera2 NDK | IDs, lens/sensor characteristics, output formats and every static tag returned by the NDK, including vendor tags | Open device without a capture session; live request/result controls belong to the host capture session |\n| Other / native disabled | Explicit fallback | Unavailable | Unavailable |\n",
-      "columns": [
-        "Platform",
-        "Adapter",
-        "Reported capabilities",
-        "Session and controls"
-      ],
-      "rows": [
-        [
-          "macOS",
-          "AVFoundation",
-          "OS-visible built-in, external/USB, virtual, Continuity and Desk View cameras; formats/rates, color spaces, autofocus systems, photo dimensions, flash/torch and focus/exposure-point support",
-          "Input attached to a stopped session; supported focus/exposure/white-balance modes and torch"
-        ],
-        [
-          "iOS / Mac Catalyst / tvOS",
-          "AVFoundation",
-          "Wide/ultrawide/telephoto, TrueDepth, dual/triple, LiDAR and external devices where exposed; mobile depth, HDR, stabilization and constituent metadata",
-          "Device-supported zoom, lens position, aperture, ISO, exposure duration/compensation; capture not started"
-        ],
-        [
-          "Linux",
-          "V4L2",
-          "Capture and multi-planar nodes: USB/UVC, platform/CSI, capture cards, loopback; formats/sizes/rates, driver/bus identity, active format and standard/private/compound controls",
-          "Open descriptor without streaming; current ranges/steps/flags and standard control read/write mappings"
-        ],
-        [
-          "Windows desktop",
-          "Media Foundation",
-          "Symbolic links, all exposed video media types and presentation/stream/media-type attributes; all seven IAMCameraControl and ten IAMVideoProcAmp properties where supported",
-          "Unstarted media source; owned COM MTA worker accepts calls from STA and other threads"
-        ],
-        [
-          "Android API 24+",
-          "Camera2 NDK",
-          "IDs, lens/sensor characteristics, output formats and every static tag returned by the NDK, including vendor tags",
-          "Open device without a capture session; live request/result controls belong to the host capture session"
-        ],
-        [
-          "Other / native disabled",
-          "Explicit fallback",
-          "Unavailable",
-          "Unavailable"
-        ]
+      "end_line": 14,
+      "raw": "- Platform: macOS; Adapter: AVFoundation; Reported capabilities: OS-visible built-in, external/USB, virtual, Continuity and Desk View cameras; formats/rates, color spaces, autofocus systems, photo dimensions, flash/torch and focus/exposure-point support; Session and controls: Input attached to a stopped session; supported focus/exposure/white-balance modes and torch\n- Platform: iOS / Mac Catalyst / tvOS; Adapter: AVFoundation; Reported capabilities: Wide/ultrawide/telephoto, TrueDepth, dual/triple, LiDAR and external devices where exposed; mobile depth, HDR, stabilization and constituent metadata; Session and controls: Device-supported zoom, lens position, aperture, ISO, exposure duration/compensation; capture not started\n- Platform: Linux; Adapter: V4L2; Reported capabilities: Capture and multi-planar nodes: USB/UVC, platform/CSI, capture cards, loopback; formats/sizes/rates, driver/bus identity, active format and standard/private/compound controls; Session and controls: Open descriptor without streaming; current ranges/steps/flags and standard control read/write mappings\n- Platform: Windows desktop; Adapter: Media Foundation; Reported capabilities: Symbolic links, all exposed video media types and presentation/stream/media-type attributes; all seven IAMCameraControl and ten IAMVideoProcAmp properties where supported; Session and controls: Unstarted media source; owned COM MTA worker accepts calls from STA and other threads\n- Platform: Android API 24+; Adapter: Camera2 NDK; Reported capabilities: IDs, lens/sensor characteristics, output formats and every static tag returned by the NDK, including vendor tags; Session and controls: Open device without a capture session; live request/result controls belong to the host capture session\n- Platform: Other / native disabled; Adapter: Explicit fallback; Reported capabilities: Unavailable; Session and controls: Unavailable\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Platform: macOS; Adapter: AVFoundation; Reported capabilities: OS-visible built-in, external/USB, virtual, Continuity and Desk View cameras; formats/rates, color spaces, autofocus systems, photo dimensions, flash/torch and focus/exposure-point support; Session and controls: Input attached to a stopped session; supported focus/exposure/white-balance modes and torch",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Platform: iOS / Mac Catalyst / tvOS; Adapter: AVFoundation; Reported capabilities: Wide/ultrawide/telephoto, TrueDepth, dual/triple, LiDAR and external devices where exposed; mobile depth, HDR, stabilization and constituent metadata; Session and controls: Device-supported zoom, lens position, aperture, ISO, exposure duration/compensation; capture not started",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Platform: Linux; Adapter: V4L2; Reported capabilities: Capture and multi-planar nodes: USB/UVC, platform/CSI, capture cards, loopback; formats/sizes/rates, driver/bus identity, active format and standard/private/compound controls; Session and controls: Open descriptor without streaming; current ranges/steps/flags and standard control read/write mappings",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Platform: Windows desktop; Adapter: Media Foundation; Reported capabilities: Symbolic links, all exposed video media types and presentation/stream/media-type attributes; all seven IAMCameraControl and ten IAMVideoProcAmp properties where supported; Session and controls: Unstarted media source; owned COM MTA worker accepts calls from STA and other threads",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Platform: Android API 24+; Adapter: Camera2 NDK; Reported capabilities: IDs, lens/sensor characteristics, output formats and every static tag returned by the NDK, including vendor tags; Session and controls: Open device without a capture session; live request/result controls belong to the host capture session",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Platform: Other / native disabled; Adapter: Explicit fallback; Reported capabilities: Unavailable; Session and controls: Unavailable",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000008",
       "kind": "blank",
-      "start_line": 17,
-      "end_line": 17,
+      "start_line": 15,
+      "end_line": 15,
       "raw": "\n"
     },
     {
       "id": "b000009",
       "kind": "paragraph",
-      "start_line": 18,
-      "end_line": 23,
+      "start_line": 16,
+      "end_line": 21,
       "raw": "An installed backend is not evidence that a particular physical device or OS was\ntested. Discovery never requests permission. Linux query opens a descriptor;\nWindows feature queries activate an unstarted source; Apple/Android metadata\nqueries do not create capture sessions. No feature query starts streaming or\nchanges settings. Linux/Windows/Android global permission status is NotDetermined;\nactual device operations retain PermissionDenied or Busy errors.\n"
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 24,
-      "end_line": 24,
+      "start_line": 22,
+      "end_line": 22,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "paragraph",
-      "start_line": 25,
-      "end_line": 29,
+      "start_line": 23,
+      "end_line": 27,
       "raw": "FFmpeg supports explicit device/network MediaSource inputs, including RTSP/HTTP\nwhen its build provides those protocols. Network URLs are not automatically\nincluded in native discovery. DSLR/mirrorless devices in webcam/UVC mode use\ntheir OS drivers. PTP-only cameras, ONVIF configuration and proprietary vendor\nauthentication require a corresponding callback provider.\n"
     },
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 30,
-      "end_line": 30,
+      "start_line": 28,
+      "end_line": 28,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "heading",
-      "start_line": 31,
-      "end_line": 31,
+      "start_line": 29,
+      "end_line": 29,
       "raw": "## Public API\n",
       "level": 2,
       "title": "Public API"
@@ -166,15 +154,15 @@
     {
       "id": "b000014",
       "kind": "blank",
-      "start_line": 32,
-      "end_line": 32,
+      "start_line": 30,
+      "end_line": 30,
       "raw": "\n"
     },
     {
       "id": "b000015",
       "kind": "fenced_code",
-      "start_line": 33,
-      "end_line": 53,
+      "start_line": 31,
+      "end_line": 51,
       "raw": "```cpp\n#include <iiCameraIntegration/iiCameraIntegration.h>\nusing namespace iiCameraIntegration;\nNativeCameraSystem system;\nauto all = system.features();\nif (all) {\n    for (const auto& item : *all) {\n        if (!item.features) continue; // Per-camera failure; other entries survive.\n        const auto& report = *item.features;\n        for (const auto& reading : report.controls) {\n            if (!reading.value) continue; // Per-control Error is preserved.\n            // reading.capability and *reading.value describe this control.\n        }\n        // report.camera preserves all formats, lenses, sensor and metadata.\n        // report.nativeFeatures preserves native/vendor IDs, types and values.\n    }\n}\nauto metadata = system.features(FeatureQueryOptions{false});\n// auto one = system.features(exactDeviceId);\n// auto paired = pairing.features();\n```\n",
       "language": "cpp",
       "code": "#include <iiCameraIntegration/iiCameraIntegration.h>\nusing namespace iiCameraIntegration;\nNativeCameraSystem system;\nauto all = system.features();\nif (all) {\n    for (const auto& item : *all) {\n        if (!item.features) continue; // Per-camera failure; other entries survive.\n        const auto& report = *item.features;\n        for (const auto& reading : report.controls) {\n            if (!reading.value) continue; // Per-control Error is preserved.\n            // reading.capability and *reading.value describe this control.\n        }\n        // report.camera preserves all formats, lenses, sensor and metadata.\n        // report.nativeFeatures preserves native/vendor IDs, types and values.\n    }\n}\nauto metadata = system.features(FeatureQueryOptions{false});\n// auto one = system.features(exactDeviceId);\n// auto paired = pairing.features();\n",
@@ -183,71 +171,71 @@
     {
       "id": "b000016",
       "kind": "blank",
-      "start_line": 54,
-      "end_line": 54,
+      "start_line": 52,
+      "end_line": 52,
       "raw": "\n"
     },
     {
       "id": "b000017",
       "kind": "paragraph",
-      "start_line": 55,
-      "end_line": 59,
+      "start_line": 53,
+      "end_line": 57,
       "raw": "ControlPort::queryAll visits every advertised capability in order. Read-only\ncontrols remain queryable; write-only controls yield Unsupported without a query\ncallback. Exceptions and malformed returned values become per-item BackendFailure.\nA control absent from capabilities is not exposed by this provider. Snapshots are\nnot frame-synchronized atomic measurements; refresh after format changes/unplug.\n"
     },
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 60,
-      "end_line": 60,
+      "start_line": 58,
+      "end_line": 58,
       "raw": "\n"
     },
     {
       "id": "b000019",
       "kind": "paragraph",
-      "start_line": 61,
-      "end_line": 66,
+      "start_line": 59,
+      "end_line": 64,
       "raw": "CameraFeatures contains complete CameraInfo, ControlReading entries and\nNativeFeature entries. NativeFeature retains backend ID/name, FeatureType,\nreadable/writable flags, optional range, menu choices, optional value/error and\nnamespaced metadata. FeatureValue supports int64, double, bool, string, byte\npayloads and integer/number arrays. Native writable means backend support;\nControlPort exposes standard mutations, not arbitrary vendor-payload writes.\n"
     },
     {
       "id": "b000020",
       "kind": "blank",
-      "start_line": 67,
-      "end_line": 67,
+      "start_line": 65,
+      "end_line": 65,
       "raw": "\n"
     },
     {
       "id": "b000021",
       "kind": "paragraph",
-      "start_line": 68,
-      "end_line": 71,
+      "start_line": 66,
+      "end_line": 69,
       "raw": "With includeCurrentValues=false, standard readings are omitted and native current\ncontrol values remain unset. Static Camera2 characteristics, AVFoundation flags\nand MF attributes stay present. NativeFeature::value distinguishes unqueried,\nsuccessful and failed values; no failure is replaced by a default value.\n"
     },
     {
       "id": "b000022",
       "kind": "blank",
-      "start_line": 72,
-      "end_line": 72,
+      "start_line": 70,
+      "end_line": 70,
       "raw": "\n"
     },
     {
       "id": "b000023",
       "kind": "paragraph",
-      "start_line": 73,
-      "end_line": 77,
+      "start_line": 71,
+      "end_line": 75,
       "raw": "Outer batch errors represent discovery failure. After discovery each camera gets\nits own Result<CameraFeatures>. A failed control port is retained per readable\ncontrol while metadata survives. Provider-level failures become camera error\nentries. Callback batches discover once; adapters may re-resolve exact IDs to\ncheck hot unplug.\n"
     },
     {
       "id": "b000024",
       "kind": "blank",
-      "start_line": 78,
-      "end_line": 78,
+      "start_line": 76,
+      "end_line": 76,
       "raw": "\n"
     },
     {
       "id": "b000025",
       "kind": "heading",
-      "start_line": 79,
-      "end_line": 79,
+      "start_line": 77,
+      "end_line": 77,
       "raw": "## Provider and ownership contracts\n",
       "level": 2,
       "title": "Provider and ownership contracts"
@@ -255,43 +243,43 @@
     {
       "id": "b000026",
       "kind": "blank",
-      "start_line": 80,
-      "end_line": 80,
+      "start_line": 78,
+      "end_line": 78,
       "raw": "\n"
     },
     {
       "id": "b000027",
       "kind": "paragraph",
-      "start_line": 81,
-      "end_line": 86,
+      "start_line": 79,
+      "end_line": 84,
       "raw": "DeviceCallbacks appends optional controls(id) and features(id, options) callbacks.\nProviders can implement full native reports or use queryCameraFeatures to assemble\nstandard reports. Missing control providers yield per-item Unavailable; metadata\nqueries still work. Callback exceptions, wrong IDs, invalid metadata and duplicate\nnative IDs are rejected. New fields are optional and preserve aggregate source\nusage; object layout changes require a 0.4 consumer rebuild.\n"
     },
     {
       "id": "b000028",
       "kind": "blank",
-      "start_line": 87,
-      "end_line": 87,
+      "start_line": 85,
+      "end_line": 85,
       "raw": "\n"
     },
     {
       "id": "b000029",
       "kind": "paragraph",
-      "start_line": 88,
-      "end_line": 92,
+      "start_line": 86,
+      "end_line": 90,
       "raw": "PairingCallbacks appends features(options). The pairing holds its existing\nrevocable gate for the entire batch; unpair cannot release resources mid-query.\nReleased, moved or disconnected handles cannot invoke feature providers. Fallback\nqueries use the provider port directly under the gate without reentering a guarded\nwrapper. Callbacks must not reenter their own pairing.\n"
     },
     {
       "id": "b000030",
       "kind": "blank",
-      "start_line": 93,
-      "end_line": 93,
+      "start_line": 91,
+      "end_line": 91,
       "raw": "\n"
     },
     {
       "id": "b000031",
       "kind": "heading",
-      "start_line": 94,
-      "end_line": 94,
+      "start_line": 92,
+      "end_line": 92,
       "raw": "## Platform units and full native data\n",
       "level": 2,
       "title": "Platform units and full native data"
@@ -299,57 +287,57 @@
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 95,
-      "end_line": 95,
+      "start_line": 93,
+      "end_line": 93,
       "raw": "\n"
     },
     {
       "id": "b000033",
       "kind": "paragraph",
-      "start_line": 96,
-      "end_line": 105,
+      "start_line": 94,
+      "end_line": 103,
       "raw": "V4L2 exposure units convert from 100 microseconds to seconds; pan/tilt convert from\narcseconds to degrees. Unknown physical focus/zoom units remain native features.\nEnumeration uses NEXT_CTRL | NEXT_COMPOUND, followed by QUERYCTRL and legacy\nuser/camera/private fallbacks. Disabled controls are skipped and menu holes remain\nexcluded. Integer64/string/compound values use G_EXT_CTRLS, with G_CTRL fallback\nfor compatible legacy scalars. Native integer64/payload values remain lossless.\nPayloads are bounded at 16 MiB and control/menu enumeration at 65,536 entries;\nlimits/errors remain observable in metadata. Stepwise frame-interval steps are\nretained as rational metadata; reciprocal FPS bounds do not promise uniform FPS\nsteps or all stream combinations.\n"
     },
     {
       "id": "b000034",
       "kind": "blank",
-      "start_line": 106,
-      "end_line": 106,
+      "start_line": 104,
+      "end_line": 104,
       "raw": "\n"
     },
     {
       "id": "b000035",
       "kind": "paragraph",
-      "start_line": 107,
-      "end_line": 111,
+      "start_line": 105,
+      "end_line": 109,
       "raw": "Windows exposure converts log2 seconds to an explicit discrete seconds list.\nFocus converts millimeters to meters; iris converts f-stop times ten to f-number;\ndocumented camera zoom is focal length in millimeters. Commands refresh driver\ncapabilities before writing. Native properties retain raw values/defaults/flags.\nGUID media subtypes are not guessed to be recording codecs or pixel formats.\n"
     },
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 112,
-      "end_line": 112,
+      "start_line": 110,
+      "end_line": 110,
       "raw": "\n"
     },
     {
       "id": "b000037",
       "kind": "paragraph",
-      "start_line": 113,
-      "end_line": 116,
+      "start_line": 111,
+      "end_line": 114,
       "raw": "Android rational tags retain numerator/denominator pairs. Aperture/focal-length\nlists describe static support, not current values. Minimum frame duration remains\nper-format metadata without inferred FPS/request/stream combinations. Capture\nrequest/result controls and vendor tag names are not invented.\n"
     },
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 117,
-      "end_line": 117,
+      "start_line": 115,
+      "end_line": 115,
       "raw": "\n"
     },
     {
       "id": "b000039",
       "kind": "heading",
-      "start_line": 118,
-      "end_line": 118,
+      "start_line": 116,
+      "end_line": 116,
       "raw": "## CLI\n",
       "level": 2,
       "title": "CLI"
@@ -357,15 +345,15 @@
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 119,
-      "end_line": 119,
+      "start_line": 117,
+      "end_line": 117,
       "raw": "\n"
     },
     {
       "id": "b000041",
       "kind": "fenced_code",
-      "start_line": 120,
-      "end_line": 124,
+      "start_line": 118,
+      "end_line": 122,
       "raw": "```sh\niicamera-inspect --features\niicamera-inspect --features DEVICE_ID\niicamera-inspect --features --metadata-only\n```\n",
       "language": "sh",
       "code": "iicamera-inspect --features\niicamera-inspect --features DEVICE_ID\niicamera-inspect --features --metadata-only\n",
@@ -374,29 +362,29 @@
     {
       "id": "b000042",
       "kind": "blank",
-      "start_line": 125,
-      "end_line": 125,
+      "start_line": 123,
+      "end_line": 123,
       "raw": "\n"
     },
     {
       "id": "b000043",
       "kind": "paragraph",
-      "start_line": 126,
-      "end_line": 131,
+      "start_line": 124,
+      "end_line": 129,
       "raw": "Output is JSON with schemaVersion: 1 and devices. Device, standard control and\nnative feature errors remain at their respective levels. Camera objects include\nevery public field and nested metadata map. A failed device returns exit 1 after\nemitting the batch; per-control errors remain within a successful report. Invalid\noptions/extra IDs are rejected. Public batch APIs remain in core-only builds.\nUse find_package(iiCameraIntegration 0.4 CONFIG REQUIRED) and rebuild consumers.\n"
     },
     {
       "id": "b000044",
       "kind": "blank",
-      "start_line": 132,
-      "end_line": 132,
+      "start_line": 130,
+      "end_line": 130,
       "raw": "\n"
     },
     {
       "id": "b000045",
       "kind": "paragraph",
-      "start_line": 133,
-      "end_line": 139,
+      "start_line": 131,
+      "end_line": 137,
       "raw": "Primary contracts: [V4L2 enumeration](https://cdn.kernel.org/doc/html/latest/userspace-api/media/v4l/vidioc-queryctrl.html),\n[V4L2 camera units](https://cdn.kernel.org/doc/html/latest/userspace-api/media/v4l/ext-ctrls-camera.html),\n[Media Foundation discovery](https://learn.microsoft.com/en-us/windows/win32/medfound/enumerating-video-capture-devices),\n[Windows control units](https://learn.microsoft.com/en-us/windows/win32/api/strmif/ne-strmif-cameracontrolproperty),\n[Microsoft MF controls](https://github.com/microsoft/psi/blob/master/Sources/Media/Microsoft.Psi.Media_Interop.Windows.x64/MediaCaptureDevice.cpp),\n[Camera2 NDK](https://developer.android.com/ndk/reference/group/camera) and\n[AVFoundation](https://developer.apple.com/documentation/avfoundation/avcapturedevice).\n"
     }
   ],
@@ -423,7 +411,7 @@
       "level": 2,
       "title": "Public API",
       "anchor": "public-api",
-      "start_line": 31
+      "start_line": 29
     },
     {
       "block_id": "b000025",
@@ -431,7 +419,7 @@
       "level": 2,
       "title": "Provider and ownership contracts",
       "anchor": "provider-and-ownership-contracts",
-      "start_line": 79
+      "start_line": 77
     },
     {
       "block_id": "b000031",
@@ -439,7 +427,7 @@
       "level": 2,
       "title": "Platform units and full native data",
       "anchor": "platform-units-and-full-native-data",
-      "start_line": 94
+      "start_line": 92
     },
     {
       "block_id": "b000039",
@@ -447,42 +435,42 @@
       "level": 2,
       "title": "CLI",
       "anchor": "cli",
-      "start_line": 118
+      "start_line": 116
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
         "block_id": "b000009",
-        "line": 19,
+        "line": 17,
         "text": "tested. Discovery never requests permission. Linux query opens a descriptor;",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000009",
-        "line": 21,
+        "line": 19,
         "text": "queries do not create capture sessions. No feature query starts streaming or",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000029",
-        "line": 92,
+        "line": 90,
         "text": "wrapper. Callbacks must not reenter their own pairing.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000033",
-        "line": 104,
+        "line": 102,
         "text": "retained as rational metadata; reciprocal FPS bounds do not promise uniform FPS",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000043",
-        "line": 131,
+        "line": 129,
         "text": "Use find_package(iiCameraIntegration 0.4 CONFIG REQUIRED) and rebuild consumers.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -501,100 +489,52 @@
         "label": "V4L2 enumeration",
         "target": "https://cdn.kernel.org/doc/html/latest/userspace-api/media/v4l/vidioc-queryctrl.html",
         "kind": "external",
-        "line": 133
+        "line": 131
       },
       {
         "block_id": "b000045",
         "label": "V4L2 camera units",
         "target": "https://cdn.kernel.org/doc/html/latest/userspace-api/media/v4l/ext-ctrls-camera.html",
         "kind": "external",
-        "line": 134
+        "line": 132
       },
       {
         "block_id": "b000045",
         "label": "Media Foundation discovery",
         "target": "https://learn.microsoft.com/en-us/windows/win32/medfound/enumerating-video-capture-devices",
         "kind": "external",
-        "line": 135
+        "line": 133
       },
       {
         "block_id": "b000045",
         "label": "Windows control units",
         "target": "https://learn.microsoft.com/en-us/windows/win32/api/strmif/ne-strmif-cameracontrolproperty",
         "kind": "external",
-        "line": 136
+        "line": 134
       },
       {
         "block_id": "b000045",
         "label": "Microsoft MF controls",
         "target": "https://github.com/microsoft/psi/blob/master/Sources/Media/Microsoft.Psi.Media_Interop.Windows.x64/MediaCaptureDevice.cpp",
         "kind": "external",
-        "line": 137
+        "line": 135
       },
       {
         "block_id": "b000045",
         "label": "Camera2 NDK",
         "target": "https://developer.android.com/ndk/reference/group/camera",
         "kind": "external",
-        "line": 138
+        "line": 136
       },
       {
         "block_id": "b000045",
         "label": "AVFoundation",
         "target": "https://developer.apple.com/documentation/avfoundation/avcapturedevice",
         "kind": "external",
-        "line": 139
+        "line": 137
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000007",
-        "columns": [
-          "Platform",
-          "Adapter",
-          "Reported capabilities",
-          "Session and controls"
-        ],
-        "rows": [
-          [
-            "macOS",
-            "AVFoundation",
-            "OS-visible built-in, external/USB, virtual, Continuity and Desk View cameras; formats/rates, color spaces, autofocus systems, photo dimensions, flash/torch and focus/exposure-point support",
-            "Input attached to a stopped session; supported focus/exposure/white-balance modes and torch"
-          ],
-          [
-            "iOS / Mac Catalyst / tvOS",
-            "AVFoundation",
-            "Wide/ultrawide/telephoto, TrueDepth, dual/triple, LiDAR and external devices where exposed; mobile depth, HDR, stabilization and constituent metadata",
-            "Device-supported zoom, lens position, aperture, ISO, exposure duration/compensation; capture not started"
-          ],
-          [
-            "Linux",
-            "V4L2",
-            "Capture and multi-planar nodes: USB/UVC, platform/CSI, capture cards, loopback; formats/sizes/rates, driver/bus identity, active format and standard/private/compound controls",
-            "Open descriptor without streaming; current ranges/steps/flags and standard control read/write mappings"
-          ],
-          [
-            "Windows desktop",
-            "Media Foundation",
-            "Symbolic links, all exposed video media types and presentation/stream/media-type attributes; all seven IAMCameraControl and ten IAMVideoProcAmp properties where supported",
-            "Unstarted media source; owned COM MTA worker accepts calls from STA and other threads"
-          ],
-          [
-            "Android API 24+",
-            "Camera2 NDK",
-            "IDs, lens/sensor characteristics, output formats and every static tag returned by the NDK, including vendor tags",
-            "Open device without a capture session; live request/result controls belong to the host capture session"
-          ],
-          [
-            "Other / native disabled",
-            "Explicit fallback",
-            "Unavailable",
-            "Unavailable"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

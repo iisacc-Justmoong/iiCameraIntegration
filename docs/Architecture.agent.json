@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Architecture.md",
-    "sha256": "35f9f5357610924c81e7b73755fd191c20e410f8cba385327840be9ef2846a4d",
-    "bytes": 8243,
-    "line_count": 126,
+    "sha256": "6a01af66d1f7b871bd3d734e96020ad0376fa003611b7a20bd5eae271818fa0c",
+    "bytes": 8618,
+    "line_count": 135,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -320,6 +320,78 @@
       "start_line": 108,
       "end_line": 126,
       "raw": "Unit tests exercise metadata preservation and rejection, numeric ranges, control\npreflight and provider contracts, and independently specified optical reference values.\nGenerated PNG, JPEG, WAV, FLAC, MP4, WebM, and Matroska fixtures exercise content\nrecognition from a path, caller-owned bytes, and a path with a misleading `.txt`\nextension. The tests identify their expected PNG, MJPEG, PCM, FLAC, H.264, AAC, VP9,\nOpus, and FFV1 codecs and verify stream dimensions, audio properties, time bases, and\ncontainer metadata. This sample set establishes behavior for those fixtures; codec and\nformat catalogs describe the detected provider's broader inventory without claiming\nthat every possible format, codec profile, or damaged file has been tested.\n`StreamInfo::parametersComplete` and `MediaInfo::streamParametersComplete` distinguish\nrecognized identity from the presence of usable stream parameters. For example, a\nPNG signature alone can identify PNG while leaving image dimensions unavailable.\nCompleteness reports required parameter presence; it does not establish integrity of\nthe complete file, successful decoding of all frames, or an undamaged media payload.\nThe installed consumer checks package discovery, public header composition, linkage,\nand optical calls through the installed CMake target. These checks do not establish\npermission to a physical camera, successful hardware control, or a real capture. Native\ndevice and media-provider checks must report their actual available platform,\ndependencies, and devices separately.\n"
+    },
+    {
+      "id": "b000042",
+      "kind": "blank",
+      "start_line": 127,
+      "end_line": 127,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 128,
+      "end_line": 128,
+      "raw": "설치된 CMake 패키지는 공통 기반인 iiSDKCore 0.20의 `Contracts` 구성 요소를 공개 의존성으로 제공한다.\n",
+      "id": "b000043"
+    },
+    {
+      "id": "b000044",
+      "kind": "blank",
+      "start_line": 129,
+      "end_line": 129,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 130,
+      "end_line": 130,
+      "raw": "---\n",
+      "id": "b000045"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 131,
+      "end_line": 131,
+      "raw": "수정: Codex (GPT-6) · 2026-12-10 00:20 KST · 라이선스 충돌 및 공통 기반 의존성 동기화\n",
+      "id": "b000046"
+    },
+    {
+      "id": "b000047",
+      "kind": "blank",
+      "start_line": 132,
+      "end_line": 132,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 133,
+      "end_line": 133,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000048"
+    },
+    {
+      "id": "b000049",
+      "kind": "blank",
+      "start_line": 134,
+      "end_line": 134,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 135,
+      "end_line": 135,
+      "raw": "- 변경: Codex | 2026-12-10T00:20:01+09:00 | 라이선스 충돌 및 공통 기반 의존성 동기화.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T00:20:01+09:00 | 라이선스 충돌 및 공통 기반 의존성 동기화.",
+          "checked": null
+        }
+      ],
+      "id": "b000050"
     }
   ],
   "outline": [
@@ -370,6 +442,14 @@
       "title": "Evidence boundaries",
       "anchor": "evidence-boundaries",
       "start_line": 106
+    },
+    {
+      "block_id": "b000048",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 133
     }
   ],
   "indexes": {
@@ -406,6 +486,13 @@
         "block_id": "b000013",
         "line": 37,
         "text": "should rediscover devices or request a new backend snapshot when hardware changes.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000017",
+        "line": 45,
+        "text": "before a provider callback runs. Unknown controls, read-only commands, wrong value",
         "basis": "lexical_match",
         "context": "paragraph"
       },
@@ -472,7 +559,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

@@ -43,12 +43,10 @@ AppleClang 21.0.0. All new output and staging prefixes remain inside Workspace.
 No running product was restarted, and the existing `~/.local` SDK installations
 were not replaced.
 
-| Configuration | Camera CTest | iiGraphicAdjust CTest | Installed consumers |
-| --- | ---: | ---: | --- |
-| Release shared, optional processing enabled | 21/21 | 150/150 | 1/1 each |
-| Release static, optional processing enabled | 21/21 | 150/150 | 1/1 each |
-| Debug shared, ASan + UBSan | 21/21 | 150/150 | 1/1 each |
-| Release static, independent camera core | 9/9 | No dependency | 1/1 |
+- Configuration: Release shared, optional processing enabled; Camera CTest: 21/21; iiGraphicAdjust CTest: 150/150; Installed consumers: 1/1 each
+- Configuration: Release static, optional processing enabled; Camera CTest: 21/21; iiGraphicAdjust CTest: 150/150; Installed consumers: 1/1 each
+- Configuration: Debug shared, ASan + UBSan; Camera CTest: 21/21; iiGraphicAdjust CTest: 150/150; Installed consumers: 1/1 each
+- Configuration: Release static, independent camera core; Camera CTest: 9/9; iiGraphicAdjust CTest: No dependency; Installed consumers: 1/1
 
 The added color suite checks 26 analytic color cases. Five bridge cases check
 RGB24 stride/padding, source retention, processing order, transfer conversion,
@@ -102,12 +100,10 @@ All task outputs and installation staging prefixes remain inside the Workspace.
 The existing SDK aggregate repository had no changes before or after this task.
 The new module is an independent local Git repository.
 
-| Configuration | CTest | Staged package consumer |
-| --- | ---: | ---: |
-| Release shared, FFmpeg + Apple native | 13/13 | 1/1 |
-| Release static, FFmpeg + Apple native | 13/13 | 1/1 |
-| Release static, standard C++ core only | 9/9 | 1/1 |
-| Debug shared, ASan + UBSan, FFmpeg + Apple native | 13/13 | Not separately installed |
+- Configuration: Release shared, FFmpeg + Apple native; CTest: 13/13; Staged package consumer: 1/1
+- Configuration: Release static, FFmpeg + Apple native; CTest: 13/13; Staged package consumer: 1/1
+- Configuration: Release static, standard C++ core only; CTest: 9/9; Staged package consumer: 1/1
+- Configuration: Debug shared, ASan + UBSan, FFmpeg + Apple native; CTest: 13/13; Staged package consumer: Not separately installed
 
 The test suite covers metadata extension retention, malformed and inconsistent
 metadata, numeric range/step/discrete validation, capability-aware control
@@ -131,14 +127,12 @@ The installed shared CLI identified MP4/H.264/AAC from a generated artifact.
 
 ## Connected FFmpeg inventory
 
-| Inventory | Observed count |
-| --- | ---: |
-| Registered codec identities | 539 |
-| Identities with at least one decoder implementation | 498 |
-| Identities with at least one encoder implementation | 175 |
-| Registered format entries | 414 |
-| Input demuxer entries | 361 |
-| Output muxer entries | 184 |
+- Inventory: Registered codec identities; Observed count: 539
+- Inventory: Identities with at least one decoder implementation; Observed count: 498
+- Inventory: Identities with at least one encoder implementation; Observed count: 175
+- Inventory: Registered format entries; Observed count: 414
+- Inventory: Input demuxer entries; Observed count: 361
+- Inventory: Output muxer entries; Observed count: 184
 
 Actual runtime library versions are `libavformat/libavcodec/libavdevice 63.1.102`,
 `libavutil 61.1.102`, and `libswscale 10.1.102`. All five linked Homebrew libraries

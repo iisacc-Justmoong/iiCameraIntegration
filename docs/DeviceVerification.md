@@ -6,12 +6,10 @@ pairing APIs; it does not add capture, image processing, a GUI, or a device
 authentication protocol. The existing iiGraphicAdjust 0.5.0 dependency is reused
 for camera regression tests and its source is unchanged.
 
-| Configuration | Camera CTest | Installed public-package consumer |
-| --- | ---: | ---: |
-| Release shared, FFmpeg/native/optional processing enabled | 28/28 | 1/1 |
-| Release static, same components | 28/28 | 1/1 |
-| Debug shared, ASan + UBSan, same components | 28/28 | 1/1 |
-| Release static, independent standard C++ core | 16/16 | 1/1 |
+- Configuration: Release shared, FFmpeg/native/optional processing enabled; Camera CTest: 28/28; Installed public-package consumer: 1/1
+- Configuration: Release static, same components; Camera CTest: 28/28; Installed public-package consumer: 1/1
+- Configuration: Debug shared, ASan + UBSan, same components; Camera CTest: 28/28; Installed public-package consumer: 1/1
+- Configuration: Release static, independent standard C++ core; Camera CTest: 16/16; Installed public-package consumer: 1/1
 
 The seven new device cases cover discovery snapshots, exact-ID/method preflight,
 provider dispatch order, ready-state validation, move-only ownership, repeated

@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(iiCameraIntegration VERSION 0.4.1 LANGUAGES CXX)
 set(iiCameraIntegration_SPDX_LICENSE "Apache-2.0")
+include(./cmake/ModuleImports.cmake)
 
 
 
@@ -69,8 +70,9 @@ if(MSVC)
 else()
     target_compile_options(iiCameraIntegration PRIVATE -Wall -Wextra -Wpedantic)
 endif()
+find_package(iiSDKCore 0.20 CONFIG REQUIRED COMPONENTS Contracts)
 find_package(Threads REQUIRED)
-target_link_libraries(iiCameraIntegration PRIVATE Threads::Threads)
+target_link_libraries(iiCameraIntegration PUBLIC iiSDKCore::Contracts PRIVATE Threads::Threads)
 if(IICAMERA_WITH_FFMPEG)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(IICameraFFmpeg REQUIRED IMPORTED_TARGET

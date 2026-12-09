@@ -6,14 +6,12 @@ access to hidden firmware functions or universal compatibility with every model.
 
 ## Native compatibility
 
-| Platform | Adapter | Reported capabilities | Session and controls |
-| --- | --- | --- | --- |
-| macOS | AVFoundation | OS-visible built-in, external/USB, virtual, Continuity and Desk View cameras; formats/rates, color spaces, autofocus systems, photo dimensions, flash/torch and focus/exposure-point support | Input attached to a stopped session; supported focus/exposure/white-balance modes and torch |
-| iOS / Mac Catalyst / tvOS | AVFoundation | Wide/ultrawide/telephoto, TrueDepth, dual/triple, LiDAR and external devices where exposed; mobile depth, HDR, stabilization and constituent metadata | Device-supported zoom, lens position, aperture, ISO, exposure duration/compensation; capture not started |
-| Linux | V4L2 | Capture and multi-planar nodes: USB/UVC, platform/CSI, capture cards, loopback; formats/sizes/rates, driver/bus identity, active format and standard/private/compound controls | Open descriptor without streaming; current ranges/steps/flags and standard control read/write mappings |
-| Windows desktop | Media Foundation | Symbolic links, all exposed video media types and presentation/stream/media-type attributes; all seven IAMCameraControl and ten IAMVideoProcAmp properties where supported | Unstarted media source; owned COM MTA worker accepts calls from STA and other threads |
-| Android API 24+ | Camera2 NDK | IDs, lens/sensor characteristics, output formats and every static tag returned by the NDK, including vendor tags | Open device without a capture session; live request/result controls belong to the host capture session |
-| Other / native disabled | Explicit fallback | Unavailable | Unavailable |
+- Platform: macOS; Adapter: AVFoundation; Reported capabilities: OS-visible built-in, external/USB, virtual, Continuity and Desk View cameras; formats/rates, color spaces, autofocus systems, photo dimensions, flash/torch and focus/exposure-point support; Session and controls: Input attached to a stopped session; supported focus/exposure/white-balance modes and torch
+- Platform: iOS / Mac Catalyst / tvOS; Adapter: AVFoundation; Reported capabilities: Wide/ultrawide/telephoto, TrueDepth, dual/triple, LiDAR and external devices where exposed; mobile depth, HDR, stabilization and constituent metadata; Session and controls: Device-supported zoom, lens position, aperture, ISO, exposure duration/compensation; capture not started
+- Platform: Linux; Adapter: V4L2; Reported capabilities: Capture and multi-planar nodes: USB/UVC, platform/CSI, capture cards, loopback; formats/sizes/rates, driver/bus identity, active format and standard/private/compound controls; Session and controls: Open descriptor without streaming; current ranges/steps/flags and standard control read/write mappings
+- Platform: Windows desktop; Adapter: Media Foundation; Reported capabilities: Symbolic links, all exposed video media types and presentation/stream/media-type attributes; all seven IAMCameraControl and ten IAMVideoProcAmp properties where supported; Session and controls: Unstarted media source; owned COM MTA worker accepts calls from STA and other threads
+- Platform: Android API 24+; Adapter: Camera2 NDK; Reported capabilities: IDs, lens/sensor characteristics, output formats and every static tag returned by the NDK, including vendor tags; Session and controls: Open device without a capture session; live request/result controls belong to the host capture session
+- Platform: Other / native disabled; Adapter: Explicit fallback; Reported capabilities: Unavailable; Session and controls: Unavailable
 
 An installed backend is not evidence that a particular physical device or OS was
 tested. Discovery never requests permission. Linux query opens a descriptor;

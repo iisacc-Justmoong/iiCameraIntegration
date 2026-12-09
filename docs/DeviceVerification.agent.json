@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/DeviceVerification.md",
-    "sha256": "535ece8166632ea623a0cceff1e32d952caf63be6d0f930b69a45e1297946cd9",
-    "bytes": 3841,
-    "line_count": 61,
+    "sha256": "16d30f89ce0bfabf4f356c87991b2d174b79dcde84956adda3d0d3fa51cce4ed",
+    "bytes": 3990,
+    "line_count": 59,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -54,134 +54,129 @@
     },
     {
       "id": "b000005",
-      "kind": "table",
       "start_line": 9,
-      "end_line": 14,
-      "raw": "| Configuration | Camera CTest | Installed public-package consumer |\n| --- | ---: | ---: |\n| Release shared, FFmpeg/native/optional processing enabled | 28/28 | 1/1 |\n| Release static, same components | 28/28 | 1/1 |\n| Debug shared, ASan + UBSan, same components | 28/28 | 1/1 |\n| Release static, independent standard C++ core | 16/16 | 1/1 |\n",
-      "columns": [
-        "Configuration",
-        "Camera CTest",
-        "Installed public-package consumer"
-      ],
-      "rows": [
-        [
-          "Release shared, FFmpeg/native/optional processing enabled",
-          "28/28",
-          "1/1"
-        ],
-        [
-          "Release static, same components",
-          "28/28",
-          "1/1"
-        ],
-        [
-          "Debug shared, ASan + UBSan, same components",
-          "28/28",
-          "1/1"
-        ],
-        [
-          "Release static, independent standard C++ core",
-          "16/16",
-          "1/1"
-        ]
+      "end_line": 12,
+      "raw": "- Configuration: Release shared, FFmpeg/native/optional processing enabled; Camera CTest: 28/28; Installed public-package consumer: 1/1\n- Configuration: Release static, same components; Camera CTest: 28/28; Installed public-package consumer: 1/1\n- Configuration: Debug shared, ASan + UBSan, same components; Camera CTest: 28/28; Installed public-package consumer: 1/1\n- Configuration: Release static, independent standard C++ core; Camera CTest: 16/16; Installed public-package consumer: 1/1\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Configuration: Release shared, FFmpeg/native/optional processing enabled; Camera CTest: 28/28; Installed public-package consumer: 1/1",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Release static, same components; Camera CTest: 28/28; Installed public-package consumer: 1/1",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Debug shared, ASan + UBSan, same components; Camera CTest: 28/28; Installed public-package consumer: 1/1",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Release static, independent standard C++ core; Camera CTest: 16/16; Installed public-package consumer: 1/1",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000006",
       "kind": "blank",
-      "start_line": 15,
-      "end_line": 15,
+      "start_line": 13,
+      "end_line": 13,
       "raw": "\n"
     },
     {
       "id": "b000007",
       "kind": "paragraph",
-      "start_line": 16,
-      "end_line": 23,
+      "start_line": 14,
+      "end_line": 21,
       "raw": "The seven new device cases cover discovery snapshots, exact-ID/method preflight,\nprovider dispatch order, ready-state validation, move-only ownership, repeated\nrelease, failed-release retry, destructor cleanup, weak revocable control ports,\nlatched physical disconnection, invalid UTF-8 and malformed provider metadata.\nAn eight-thread query/apply fixture checks serialization. A separately paused\nquery races against unpair to check that resource release occurs after the query\nexits, and subsequent escaped-port operations are blocked. Provider errors and\nexceptions remain distinct from invalid caller arguments.\n"
     },
     {
       "id": "b000008",
       "kind": "blank",
-      "start_line": 24,
-      "end_line": 24,
+      "start_line": 22,
+      "end_line": 22,
       "raw": "\n"
     },
     {
       "id": "b000009",
       "kind": "paragraph",
-      "start_line": 25,
-      "end_line": 28,
+      "start_line": 23,
+      "end_line": 26,
       "raw": "The test-first link attempt against the preceding implementation failed with\nmissing device/pairing definitions; `build/devices-tdd-red.log` records it.\nFinal passing results are separate. Every device-success fixture is artificial\nand is identified as such; it does not prove native input acquisition or bonding.\n"
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 29,
-      "end_line": 29,
+      "start_line": 27,
+      "end_line": 27,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "paragraph",
-      "start_line": 30,
-      "end_line": 34,
+      "start_line": 28,
+      "end_line": 32,
       "raw": "The native smoke test enumerates the host and rejects invalid/unknown IDs,\nunsupported DeviceBond requests and native provider parameters without prompting\nfor camera permission or starting capture. The host reports **zero cameras** and\nunchanged NotDetermined permission. Native input/session attachment success,\nphysical hot-unplug, release and optical-control runtime remain unverified.\n"
     },
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 35,
-      "end_line": 35,
+      "start_line": 33,
+      "end_line": 33,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "paragraph",
-      "start_line": 36,
-      "end_line": 42,
+      "start_line": 34,
+      "end_line": 40,
       "raw": "The changed native adapter was additionally compiled as an object with C++23,\nARC and warnings treated as errors for macOS 14 arm64, iOS 16 arm64 against the\ninstalled iOS 27 SDK, and Mac Catalyst 16 arm64. These object checks do not prove\nan iOS/Catalyst package link or device execution. Windows/Linux/Android native\ndiscovery/pairing remain unavailable; custom providers can use the portable API.\nAVFoundation pairing prepares a stopped camera session and explicitly rejects\nOS/device bonding. Bluetooth/Wi-Fi authentication is not implemented here.\n"
     },
     {
       "id": "b000014",
       "kind": "blank",
-      "start_line": 43,
-      "end_line": 43,
+      "start_line": 41,
+      "end_line": 41,
       "raw": "\n"
     },
     {
       "id": "b000015",
       "kind": "paragraph",
-      "start_line": 44,
-      "end_line": 49,
+      "start_line": 42,
+      "end_line": 47,
       "raw": "Installed consumers use only public headers and imported CMake targets, exercise\nall new APIs with a fixture and perform read-only native discovery. Loader\ninspection confirms the staged camera and processing 0.3.0 libraries. Both new\npublic headers and updated documentation are compared with the staged package.\nASan/UBSan instrument the SDK; external libraries are not rebuilt. LeakSanitizer\nis unavailable on this macOS toolchain.\n"
     },
     {
       "id": "b000016",
       "kind": "blank",
-      "start_line": 50,
-      "end_line": 50,
+      "start_line": 48,
+      "end_line": 48,
       "raw": "\n"
     },
     {
       "id": "b000017",
       "kind": "paragraph",
-      "start_line": 51,
-      "end_line": 55,
+      "start_line": 49,
+      "end_line": 53,
       "raw": "All build/consumer/staging output remains under `build/`. Existing `~/.local`\ninstallations and running products were not replaced or restarted. Source/build\nproof is recorded in `build/devices-verification-report.json`, JUnit files\n`build/devices-{shared,static,sanitized,core}-ctest.xml`, test logs with the same\nvariant names, and `build/device-native-{macos,ios,catalyst}.log`.\n"
     },
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 56,
-      "end_line": 56,
+      "start_line": 54,
+      "end_line": 54,
       "raw": "\n"
     },
     {
       "id": "b000019",
       "kind": "paragraph",
-      "start_line": 57,
-      "end_line": 61,
+      "start_line": 55,
+      "end_line": 59,
       "raw": "`tools/verify.sh --photo --sanitize` reproduces the complete SDK workflow,\nincluding unchanged image-processing suites. For the device-only API tests, use\n`ctest --test-dir build -R 'iiCamera.devices' --output-on-failure` after building.\nSee [Devices](Devices.md) for contracts and examples and\n[historical verification](Verification.md) for earlier component evidence.\n"
     }
   ],
@@ -199,7 +194,7 @@
     "directive_candidates": [
       {
         "block_id": "b000013",
-        "line": 38,
+        "line": 36,
         "text": "installed iOS 27 SDK, and Mac Catalyst 16 arm64. These object checks do not prove",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -212,48 +207,17 @@
         "label": "Devices",
         "target": "Devices.md",
         "kind": "relative",
-        "line": 60
+        "line": 58
       },
       {
         "block_id": "b000019",
         "label": "historical verification",
         "target": "Verification.md",
         "kind": "relative",
-        "line": 61
+        "line": 59
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000005",
-        "columns": [
-          "Configuration",
-          "Camera CTest",
-          "Installed public-package consumer"
-        ],
-        "rows": [
-          [
-            "Release shared, FFmpeg/native/optional processing enabled",
-            "28/28",
-            "1/1"
-          ],
-          [
-            "Release static, same components",
-            "28/28",
-            "1/1"
-          ],
-          [
-            "Debug shared, ASan + UBSan, same components",
-            "28/28",
-            "1/1"
-          ],
-          [
-            "Release static, independent standard C++ core",
-            "16/16",
-            "1/1"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

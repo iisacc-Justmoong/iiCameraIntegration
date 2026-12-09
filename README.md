@@ -17,14 +17,12 @@ Native platform code is isolated in an optional adapter.
 Sources under `src/` separate device discovery, features, media, and platform
 adapters; public `<iiCameraIntegration/...>` include names stay unchanged.
 
-| Requirement | API | Implemented behavior |
-| --- | --- | --- |
-| Camera metadata | `CameraInfo`, `SensorInfo`, `LensInfo`, `CameraFormat` | Device identity, sensor/lens fields, format/frame-rate capabilities, active format, controls, and provider extension metadata. Unknown measurements remain optional. |
-| Bulk feature inspection | `ControlPort::queryAll`, `CameraDeviceSystem::features`, `NativeCameraSystem::features`, `CameraPairing::features` | Single-device or all-device reports with capabilities, current values, native/vendor features and per-item errors; metadata-only mode avoids current-value reads. |
-| Lens, field of view, variable aperture | `ControlPort`, `ControlCapability`, `ControlCommand` | Typed read/write commands with supported units, ranges, steps, modes, and identifiers. Rejects unsupported/read-only controls before dispatch. Includes rectilinear optical conversion functions. |
-| Camera media capture | `PacketCapture`, `decodeRgbFrame`, `recordMedia` | FFmpeg device/file/network input, timestamped stream packets, decoded RGB still frames, and bounded recordings by remuxing compatible streams. |
-| Codec/format recognition | `codecCatalog`, `formatCatalog`, `probeMedia`, `probeMediaBytes` | All codec descriptors and input/output formats registered in the linked FFmpeg build. Content probing identifies container and each stream codec independently of its extension; codec identity is separate from decoder/encoder availability. |
-| Hardware discovery and pairing | `CameraDeviceSystem`, `CameraPairing`, `NativeCameraSystem::devices/pair` | Validated discovery snapshots, exact-ID session pairing, ready/disconnected/unpaired status, revocable controls and explicit/RAII release. Apple pairing attaches actual camera input to a stopped session; hardware authentication requires a separate provider. |
+- Requirement: Camera metadata; API: `CameraInfo`, `SensorInfo`, `LensInfo`, `CameraFormat`; Implemented behavior: Device identity, sensor/lens fields, format/frame-rate capabilities, active format, controls, and provider extension metadata. Unknown measurements remain optional.
+- Requirement: Bulk feature inspection; API: `ControlPort::queryAll`, `CameraDeviceSystem::features`, `NativeCameraSystem::features`, `CameraPairing::features`; Implemented behavior: Single-device or all-device reports with capabilities, current values, native/vendor features and per-item errors; metadata-only mode avoids current-value reads.
+- Requirement: Lens, field of view, variable aperture; API: `ControlPort`, `ControlCapability`, `ControlCommand`; Implemented behavior: Typed read/write commands with supported units, ranges, steps, modes, and identifiers. Rejects unsupported/read-only controls before dispatch. Includes rectilinear optical conversion functions.
+- Requirement: Camera media capture; API: `PacketCapture`, `decodeRgbFrame`, `recordMedia`; Implemented behavior: FFmpeg device/file/network input, timestamped stream packets, decoded RGB still frames, and bounded recordings by remuxing compatible streams.
+- Requirement: Codec/format recognition; API: `codecCatalog`, `formatCatalog`, `probeMedia`, `probeMediaBytes`; Implemented behavior: All codec descriptors and input/output formats registered in the linked FFmpeg build. Content probing identifies container and each stream codec independently of its extension; codec identity is separate from decoder/encoder availability.
+- Requirement: Hardware discovery and pairing; API: `CameraDeviceSystem`, `CameraPairing`, `NativeCameraSystem::devices/pair`; Implemented behavior: Validated discovery snapshots, exact-ID session pairing, ready/disconnected/unpaired status, revocable controls and explicit/RAII release. Apple pairing attaches actual camera input to a stopped session; hardware authentication requires a separate provider.
 
 `NativeCameraSystem` selects AVFoundation on Apple platforms, V4L2 on Linux,
 Media Foundation on Windows and Camera2 NDK on Android API 24+. This covers
@@ -217,11 +215,10 @@ The copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this
 distribution is in [NOTICE](NOTICE). The Korean statement of the same policy
 is [docs/License.md](docs/License.md).
 
-iisacc products under Product are licensed under the GNU Affero General
-Public License (AGPL).
-
 Third-party and vendored code, libraries, fonts, tools, and model weights
 keep their original licenses.
+
+The installed CMake package exposes iiSDKCore Contracts as a public dependency.
 
 <!-- workspace-docs:readme:start -->
 ## Documentation entry points
@@ -231,3 +228,10 @@ keep their original licenses.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-10 00:20 KST · 라이선스 충돌 및 공통 기반 의존성 동기화
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T00:20:01+09:00 | 라이선스 충돌 및 공통 기반 의존성 동기화.

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Verification.md",
-    "sha256": "0dd7d6e96ef89f11cc48426cc39b367435c8aea9f5905248fe0f6cc88967ee59",
-    "bytes": 11166,
-    "line_count": 186,
+    "sha256": "afc72a9fc39f6ef5578d4e1166b30d3f1d15c7772b8911e3cbb4b607df4cead9",
+    "bytes": 11527,
+    "line_count": 180,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -188,139 +188,129 @@
     },
     {
       "id": "b000023",
-      "kind": "table",
       "start_line": 46,
-      "end_line": 51,
-      "raw": "| Configuration | Camera CTest | iiGraphicAdjust CTest | Installed consumers |\n| --- | ---: | ---: | --- |\n| Release shared, optional processing enabled | 21/21 | 150/150 | 1/1 each |\n| Release static, optional processing enabled | 21/21 | 150/150 | 1/1 each |\n| Debug shared, ASan + UBSan | 21/21 | 150/150 | 1/1 each |\n| Release static, independent camera core | 9/9 | No dependency | 1/1 |\n",
-      "columns": [
-        "Configuration",
-        "Camera CTest",
-        "iiGraphicAdjust CTest",
-        "Installed consumers"
-      ],
-      "rows": [
-        [
-          "Release shared, optional processing enabled",
-          "21/21",
-          "150/150",
-          "1/1 each"
-        ],
-        [
-          "Release static, optional processing enabled",
-          "21/21",
-          "150/150",
-          "1/1 each"
-        ],
-        [
-          "Debug shared, ASan + UBSan",
-          "21/21",
-          "150/150",
-          "1/1 each"
-        ],
-        [
-          "Release static, independent camera core",
-          "9/9",
-          "No dependency",
-          "1/1"
-        ]
+      "end_line": 49,
+      "raw": "- Configuration: Release shared, optional processing enabled; Camera CTest: 21/21; iiGraphicAdjust CTest: 150/150; Installed consumers: 1/1 each\n- Configuration: Release static, optional processing enabled; Camera CTest: 21/21; iiGraphicAdjust CTest: 150/150; Installed consumers: 1/1 each\n- Configuration: Debug shared, ASan + UBSan; Camera CTest: 21/21; iiGraphicAdjust CTest: 150/150; Installed consumers: 1/1 each\n- Configuration: Release static, independent camera core; Camera CTest: 9/9; iiGraphicAdjust CTest: No dependency; Installed consumers: 1/1\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Configuration: Release shared, optional processing enabled; Camera CTest: 21/21; iiGraphicAdjust CTest: 150/150; Installed consumers: 1/1 each",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Release static, optional processing enabled; Camera CTest: 21/21; iiGraphicAdjust CTest: 150/150; Installed consumers: 1/1 each",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Debug shared, ASan + UBSan; Camera CTest: 21/21; iiGraphicAdjust CTest: 150/150; Installed consumers: 1/1 each",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Release static, independent camera core; Camera CTest: 9/9; iiGraphicAdjust CTest: No dependency; Installed consumers: 1/1",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000024",
       "kind": "blank",
-      "start_line": 52,
-      "end_line": 52,
+      "start_line": 50,
+      "end_line": 50,
       "raw": "\n"
     },
     {
       "id": "b000025",
       "kind": "paragraph",
-      "start_line": 53,
-      "end_line": 62,
+      "start_line": 51,
+      "end_line": 60,
       "raw": "The added color suite checks 26 analytic color cases. Five bridge cases check\nRGB24 stride/padding, source retention, processing order, transfer conversion,\ntag conflicts, malformed input, subquantization alpha rejection and generated\ncapture. CLI tests check actual +1 EV gray pixels and existing-file preservation.\nThe package test installs the built artifacts, executes the installed CLI,\naccepts core and optional requests without the image dependency, and rejects a\nrequired request when that dependency is unavailable. These regressions caught\nand fixed an external dependency runtime-search-path issue and incorrect\n`OPTIONAL_COMPONENTS` handling. Installed-consumer linkage alone would not have\ncaught the CLI loader failure.\n"
     },
     {
       "id": "b000026",
       "kind": "blank",
-      "start_line": 63,
-      "end_line": 63,
+      "start_line": 61,
+      "end_line": 61,
       "raw": "\n"
     },
     {
       "id": "b000027",
       "kind": "paragraph",
-      "start_line": 64,
-      "end_line": 70,
+      "start_line": 62,
+      "end_line": 68,
       "raw": "iiGraphicAdjust adds six independently checked RAW cases and four photographic\nhelper cases; its 140 existing rendered-image suites are retained. Tests verify\nall four Bayer patterns/phase offsets, measured-site and bilinear arithmetic,\ncalibration matrices/black levels/gains, unclipped linear headroom, all eight EXIF\norientations, exact crop and alpha-weighted RGB/linear-luminance statistics.\nThe original test-first missing-implementation failures and the gray-range\nregression are separate from passing final evidence.\n"
     },
     {
       "id": "b000028",
       "kind": "blank",
-      "start_line": 71,
-      "end_line": 71,
+      "start_line": 69,
+      "end_line": 69,
       "raw": "\n"
     },
     {
       "id": "b000029",
       "kind": "paragraph",
-      "start_line": 72,
-      "end_line": 77,
+      "start_line": 70,
+      "end_line": 75,
       "raw": "`DYLD_PRINT_LIBRARIES` on the shared consumer confirms the staged camera 0.2.0,\nImageProcessing 0.2.0 and iiGraphicAdjust 0.5.0 dylibs. The installed CLI is\nalso executed directly; shared/static behavior and package dependency tests\ntherefore do not rely on a previously installed SDK. ASan/UBSan instrument both\nSDKs, while FFmpeg/system libraries remain external. LeakSanitizer is unavailable\non this macOS toolchain (`ASAN_OPTIONS=detect_leaks=0`); no leak-proof claim is made.\n"
     },
     {
       "id": "b000030",
       "kind": "blank",
-      "start_line": 78,
-      "end_line": 78,
+      "start_line": 76,
+      "end_line": 76,
       "raw": "\n"
     },
     {
       "id": "b000031",
       "kind": "paragraph",
-      "start_line": 79,
-      "end_line": 82,
+      "start_line": 77,
+      "end_line": 80,
       "raw": "Run `tools/verify.sh --photo --sanitize` for the repeatable complete workflow;\n`--help` lists the flags. Without `--photo`, the optional component is explicitly\ndisabled for every variant. The image SDK is resolved from its sibling source,\nnot downloaded. Each variant builds into `build/` and stages independently.\n"
     },
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 83,
-      "end_line": 83,
+      "start_line": 81,
+      "end_line": 81,
       "raw": "\n"
     },
     {
       "id": "b000033",
       "kind": "paragraph",
-      "start_line": 84,
-      "end_line": 88,
+      "start_line": 82,
+      "end_line": 86,
       "raw": "Evidence includes `build/photo-workflow.log`, `build/photo-verification-report.json`,\nthe per-variant JUnit files, `build/photo-consumer/runtime.log`, and installed CLI\nartifacts under `build/processing-package/`. The public contracts are documented\nin [ImageProcessing](ImageProcessing.md), [PhotoAudit](PhotoAudit.md), and the\niiGraphicAdjust RAW/photo-operation documents.\n"
     },
     {
       "id": "b000034",
       "kind": "blank",
-      "start_line": 89,
-      "end_line": 89,
+      "start_line": 87,
+      "end_line": 87,
       "raw": "\n"
     },
     {
       "id": "b000035",
       "kind": "paragraph",
-      "start_line": 90,
-      "end_line": 96,
+      "start_line": 88,
+      "end_line": 94,
       "raw": "This is numerical/host package proof. The connected host still has no physical\ncamera. Native high-quality still capture, physical optical control, encoded RAW\nfile decoding, arbitrary ICC/wide-gamut conversion, profile calibration, EXIF/XMP\nserialization, high-bit-depth photo encoding and device-platform runtime remain\noutside the implemented/verified photo scope. The RGB24 bridge is an SDR\ndevelopment pipeline; the separate unpacked Bayer API preserves linear headroom\nuntil rendering. Neither establishes that all photographic features are complete.\n"
     },
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 97,
-      "end_line": 97,
+      "start_line": 95,
+      "end_line": 95,
       "raw": "\n"
     },
     {
       "id": "b000037",
       "kind": "heading",
-      "start_line": 98,
-      "end_line": 98,
+      "start_line": 96,
+      "end_line": 96,
       "raw": "## Historical 0.1.0 camera result\n",
       "level": 2,
       "title": "Historical 0.1.0 camera result"
@@ -328,112 +318,107 @@
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 99,
-      "end_line": 99,
+      "start_line": 97,
+      "end_line": 97,
       "raw": "\n"
     },
     {
       "id": "b000039",
       "kind": "paragraph",
-      "start_line": 100,
-      "end_line": 103,
+      "start_line": 98,
+      "end_line": 101,
       "raw": "The C++23 library was built and executed on macOS arm64 with AppleClang 21.0.0.\nAll task outputs and installation staging prefixes remain inside the Workspace.\nThe existing SDK aggregate repository had no changes before or after this task.\nThe new module is an independent local Git repository.\n"
     },
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 104,
-      "end_line": 104,
+      "start_line": 102,
+      "end_line": 102,
       "raw": "\n"
     },
     {
       "id": "b000041",
-      "kind": "table",
-      "start_line": 105,
-      "end_line": 110,
-      "raw": "| Configuration | CTest | Staged package consumer |\n| --- | ---: | ---: |\n| Release shared, FFmpeg + Apple native | 13/13 | 1/1 |\n| Release static, FFmpeg + Apple native | 13/13 | 1/1 |\n| Release static, standard C++ core only | 9/9 | 1/1 |\n| Debug shared, ASan + UBSan, FFmpeg + Apple native | 13/13 | Not separately installed |\n",
-      "columns": [
-        "Configuration",
-        "CTest",
-        "Staged package consumer"
-      ],
-      "rows": [
-        [
-          "Release shared, FFmpeg + Apple native",
-          "13/13",
-          "1/1"
-        ],
-        [
-          "Release static, FFmpeg + Apple native",
-          "13/13",
-          "1/1"
-        ],
-        [
-          "Release static, standard C++ core only",
-          "9/9",
-          "1/1"
-        ],
-        [
-          "Debug shared, ASan + UBSan, FFmpeg + Apple native",
-          "13/13",
-          "Not separately installed"
-        ]
+      "start_line": 103,
+      "end_line": 106,
+      "raw": "- Configuration: Release shared, FFmpeg + Apple native; CTest: 13/13; Staged package consumer: 1/1\n- Configuration: Release static, FFmpeg + Apple native; CTest: 13/13; Staged package consumer: 1/1\n- Configuration: Release static, standard C++ core only; CTest: 9/9; Staged package consumer: 1/1\n- Configuration: Debug shared, ASan + UBSan, FFmpeg + Apple native; CTest: 13/13; Staged package consumer: Not separately installed\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Configuration: Release shared, FFmpeg + Apple native; CTest: 13/13; Staged package consumer: 1/1",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Release static, FFmpeg + Apple native; CTest: 13/13; Staged package consumer: 1/1",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Release static, standard C++ core only; CTest: 9/9; Staged package consumer: 1/1",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Debug shared, ASan + UBSan, FFmpeg + Apple native; CTest: 13/13; Staged package consumer: Not separately installed",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000042",
       "kind": "blank",
-      "start_line": 111,
-      "end_line": 111,
+      "start_line": 107,
+      "end_line": 107,
       "raw": "\n"
     },
     {
       "id": "b000043",
       "kind": "paragraph",
-      "start_line": 112,
-      "end_line": 119,
+      "start_line": 108,
+      "end_line": 115,
       "raw": "The test suite covers metadata extension retention, malformed and inconsistent\nmetadata, numeric range/step/discrete validation, capability-aware control\npreflight and delegation, provider exceptions/lifetime, independent optical\nreference values, native discovery without permission changes, packet EOF/cancel,\nactual RGB pixel patterns, remux reopen/redecode pixel identity, existing-file\npreservation, recording limits and partial-file cleanup, and CLI frame artifacts.\nSanitizers instrument this SDK; external system and FFmpeg libraries are not\nrebuilt with sanitizer instrumentation.\n"
     },
     {
       "id": "b000044",
       "kind": "blank",
-      "start_line": 120,
-      "end_line": 120,
+      "start_line": 116,
+      "end_line": 116,
       "raw": "\n"
     },
     {
       "id": "b000045",
       "kind": "paragraph",
-      "start_line": 121,
-      "end_line": 126,
+      "start_line": 117,
+      "end_line": 122,
       "raw": "The format suite checks PNG, JPEG, WAV, FLAC, MP4, WebM, and Matroska via file,\ncaller-owned bytes, and a misleading `.txt` extension (21 recognition cases).\nThe fixtures contain png, mjpeg, pcm_s16le, flac, h264, aac, vp9, opus, and ffv1.\nA signature-only PNG is recognized with incomplete parameters, independently of\nfull media validity. Random input and empty byte input return distinct errors.\nThese are representative content tests, not an exhaustive test of every codec.\n"
     },
     {
       "id": "b000046",
+      "kind": "blank",
+      "start_line": 123,
+      "end_line": 123,
+      "raw": "\n"
+    },
+    {
+      "id": "b000047",
+      "kind": "paragraph",
+      "start_line": 124,
+      "end_line": 126,
+      "raw": "The installed shared CLI identified MP4/H.264/AAC from a generated artifact.\n`DYLD_PRINT_LIBRARIES` confirmed that the consumer loads the staged\n`build/install/lib/libiiCameraIntegration.0.1.0.dylib`.\n"
+    },
+    {
+      "id": "b000048",
       "kind": "blank",
       "start_line": 127,
       "end_line": 127,
       "raw": "\n"
     },
     {
-      "id": "b000047",
-      "kind": "paragraph",
-      "start_line": 128,
-      "end_line": 130,
-      "raw": "The installed shared CLI identified MP4/H.264/AAC from a generated artifact.\n`DYLD_PRINT_LIBRARIES` confirmed that the consumer loads the staged\n`build/install/lib/libiiCameraIntegration.0.1.0.dylib`.\n"
-    },
-    {
-      "id": "b000048",
-      "kind": "blank",
-      "start_line": 131,
-      "end_line": 131,
-      "raw": "\n"
-    },
-    {
       "id": "b000049",
       "kind": "heading",
-      "start_line": 132,
-      "end_line": 132,
+      "start_line": 128,
+      "end_line": 128,
       "raw": "## Connected FFmpeg inventory\n",
       "level": 2,
       "title": "Connected FFmpeg inventory"
@@ -441,73 +426,75 @@
     {
       "id": "b000050",
       "kind": "blank",
-      "start_line": 133,
-      "end_line": 133,
+      "start_line": 129,
+      "end_line": 129,
       "raw": "\n"
     },
     {
       "id": "b000051",
-      "kind": "table",
-      "start_line": 134,
-      "end_line": 141,
-      "raw": "| Inventory | Observed count |\n| --- | ---: |\n| Registered codec identities | 539 |\n| Identities with at least one decoder implementation | 498 |\n| Identities with at least one encoder implementation | 175 |\n| Registered format entries | 414 |\n| Input demuxer entries | 361 |\n| Output muxer entries | 184 |\n",
-      "columns": [
-        "Inventory",
-        "Observed count"
-      ],
-      "rows": [
-        [
-          "Registered codec identities",
-          "539"
-        ],
-        [
-          "Identities with at least one decoder implementation",
-          "498"
-        ],
-        [
-          "Identities with at least one encoder implementation",
-          "175"
-        ],
-        [
-          "Registered format entries",
-          "414"
-        ],
-        [
-          "Input demuxer entries",
-          "361"
-        ],
-        [
-          "Output muxer entries",
-          "184"
-        ]
+      "start_line": 130,
+      "end_line": 135,
+      "raw": "- Inventory: Registered codec identities; Observed count: 539\n- Inventory: Identities with at least one decoder implementation; Observed count: 498\n- Inventory: Identities with at least one encoder implementation; Observed count: 175\n- Inventory: Registered format entries; Observed count: 414\n- Inventory: Input demuxer entries; Observed count: 361\n- Inventory: Output muxer entries; Observed count: 184\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Inventory: Registered codec identities; Observed count: 539",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Inventory: Identities with at least one decoder implementation; Observed count: 498",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Inventory: Identities with at least one encoder implementation; Observed count: 175",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Inventory: Registered format entries; Observed count: 414",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Inventory: Input demuxer entries; Observed count: 361",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Inventory: Output muxer entries; Observed count: 184",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000052",
       "kind": "blank",
-      "start_line": 142,
-      "end_line": 142,
+      "start_line": 136,
+      "end_line": 136,
       "raw": "\n"
     },
     {
       "id": "b000053",
       "kind": "paragraph",
-      "start_line": 143,
-      "end_line": 148,
+      "start_line": 137,
+      "end_line": 142,
       "raw": "Actual runtime library versions are `libavformat/libavcodec/libavdevice 63.1.102`,\n`libavutil 61.1.102`, and `libswscale 10.1.102`. All five linked Homebrew libraries\nreport **GPL version 3 or later**. This development dependency configuration is\nnot a distribution license decision. The standard-library core has no FFmpeg\nruntime dependency, and another FFmpeg build can expose a different inventory\nand license. See the primary [FFmpeg licensing information](https://ffmpeg.org/legal.html).\n"
     },
     {
       "id": "b000054",
       "kind": "blank",
-      "start_line": 149,
-      "end_line": 149,
+      "start_line": 143,
+      "end_line": 143,
       "raw": "\n"
     },
     {
       "id": "b000055",
       "kind": "heading",
-      "start_line": 150,
-      "end_line": 150,
+      "start_line": 144,
+      "end_line": 144,
       "raw": "## Native and target-runtime evidence\n",
       "level": 2,
       "title": "Native and target-runtime evidence"
@@ -515,43 +502,43 @@
     {
       "id": "b000056",
       "kind": "blank",
-      "start_line": 151,
-      "end_line": 151,
+      "start_line": 145,
+      "end_line": 145,
       "raw": "\n"
     },
     {
       "id": "b000057",
       "kind": "paragraph",
-      "start_line": 152,
-      "end_line": 156,
+      "start_line": 146,
+      "end_line": 150,
       "raw": "Final native adapter C++23/ARC checks with warnings treated as errors passed for\nmacOS arm64, iOS 16 arm64 using the installed iOS 27 SDK, and Mac Catalyst 16\narm64. iOS/Mac Catalyst evidence is a compile check of the native adapter, not a\nfull target package build or physical device execution. The variable-aperture\nbranch is SDK/OS availability guarded.\n"
     },
     {
       "id": "b000058",
       "kind": "blank",
-      "start_line": 157,
-      "end_line": 157,
+      "start_line": 151,
+      "end_line": 151,
       "raw": "\n"
     },
     {
       "id": "b000059",
       "kind": "paragraph",
-      "start_line": 158,
-      "end_line": 164,
+      "start_line": 152,
+      "end_line": 158,
       "raw": "Host AVFoundation enumeration returned **0 cameras and 0 formats**;\n`system_profiler SPCameraDataType` also returned an empty camera list.\nAuthorization remained NotDetermined. No camera capture session was started.\nPhysical camera discovery metadata, hardware controls, physical media capture,\niOS/Mac Catalyst runtime, and Windows/Linux/Android runtime are unverified.\nWindows/Linux/Android native optical control adapters are not implemented; the\nFFmpeg input formats and custom C++ control port remain the integration boundary.\n"
     },
     {
       "id": "b000060",
       "kind": "blank",
-      "start_line": 165,
-      "end_line": 165,
+      "start_line": 159,
+      "end_line": 159,
       "raw": "\n"
     },
     {
       "id": "b000061",
       "kind": "heading",
-      "start_line": 166,
-      "end_line": 166,
+      "start_line": 160,
+      "end_line": 160,
       "raw": "## Reproduce and inspect evidence\n",
       "level": 2,
       "title": "Reproduce and inspect evidence"
@@ -559,29 +546,29 @@
     {
       "id": "b000062",
       "kind": "blank",
-      "start_line": 167,
-      "end_line": 167,
+      "start_line": 161,
+      "end_line": 161,
       "raw": "\n"
     },
     {
       "id": "b000063",
       "kind": "paragraph",
-      "start_line": 168,
-      "end_line": 170,
+      "start_line": 162,
+      "end_line": 164,
       "raw": "Run `tools/verify.sh --sanitize` with the installed FFmpeg development libraries\nand a compatible Clang toolchain. Shared/static/core builds and consumer prefixes\nare created beneath `build/`. To skip the sanitizer configuration, omit the flag.\n"
     },
     {
       "id": "b000064",
       "kind": "blank",
-      "start_line": 171,
-      "end_line": 171,
+      "start_line": 165,
+      "end_line": 165,
       "raw": "\n"
     },
     {
       "id": "b000065",
       "kind": "list",
-      "start_line": 172,
-      "end_line": 180,
+      "start_line": 166,
+      "end_line": 174,
       "raw": "- `build/verification.log`: complete shared/static/core/sanitizer workflow output.\n- `build/verification-report.json`: the recorded matrix and evidence boundaries.\n- `build/ctest-results.xml`, variant `ctest-results.xml`: JUnit test results.\n- `build/consumer/runtime.log`: installed shared-library load evidence.\n- `build/catalog-evidence.txt`: registry, versions, and runtime licenses.\n- `build/native-evidence.txt`: installed native enumeration result.\n- `build/installed-probe-evidence.txt`: installed MP4/H.264/AAC content probe.\n- `build/native-compile-{macos,ios,catalyst}.log`: native adapter compile commands.\n- `build/cli/cli-red.ppm`: a synthetic captured-frame artifact.\n",
       "items": [
         {
@@ -634,29 +621,29 @@
     {
       "id": "b000066",
       "kind": "blank",
-      "start_line": 181,
-      "end_line": 181,
+      "start_line": 175,
+      "end_line": 175,
       "raw": "\n"
     },
     {
       "id": "b000067",
       "kind": "paragraph",
-      "start_line": 182,
-      "end_line": 183,
+      "start_line": 176,
+      "end_line": 177,
       "raw": "This verification installed only into Workspace staging directories.\nThe default `~/.local/SDK/iiCameraIntegration` prefix has not been modified.\n"
     },
     {
       "id": "b000068",
       "kind": "blank",
-      "start_line": 184,
-      "end_line": 185,
+      "start_line": 178,
+      "end_line": 179,
       "raw": "\n\n"
     },
     {
       "id": "b000069",
       "kind": "paragraph",
-      "start_line": 186,
-      "end_line": 186,
+      "start_line": 180,
+      "end_line": 180,
       "raw": "테스트 미디어는 구성별 `resources/.state/camera-tests-*`에 생성하며 CTest 종료 시 정리한다. 설치 소비자 검증은 고유한 `build/` 임시 디렉터리를 사용하고 완료 또는 명령 실패 시 제거한다. 이전 도구와 작업 원본은 `resources/.recovery/`에 보존한다.\n"
     }
   ],
@@ -707,7 +694,7 @@
       "level": 2,
       "title": "Historical 0.1.0 camera result",
       "anchor": "historical-010-camera-result",
-      "start_line": 98
+      "start_line": 96
     },
     {
       "block_id": "b000049",
@@ -715,7 +702,7 @@
       "level": 2,
       "title": "Connected FFmpeg inventory",
       "anchor": "connected-ffmpeg-inventory",
-      "start_line": 132
+      "start_line": 128
     },
     {
       "block_id": "b000055",
@@ -723,7 +710,7 @@
       "level": 2,
       "title": "Native and target-runtime evidence",
       "anchor": "native-and-target-runtime-evidence",
-      "start_line": 150
+      "start_line": 144
     },
     {
       "block_id": "b000061",
@@ -731,7 +718,7 @@
       "level": 2,
       "title": "Reproduce and inspect evidence",
       "anchor": "reproduce-and-inspect-evidence",
-      "start_line": 166
+      "start_line": 160
     }
   ],
   "indexes": {
@@ -745,14 +732,14 @@
       },
       {
         "block_id": "b000025",
-        "line": 59,
+        "line": 57,
         "text": "required request when that dependency is unavailable. These regressions caught",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000029",
-        "line": 75,
+        "line": 73,
         "text": "therefore do not rely on a previously installed SDK. ASan/UBSan instrument both",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -786,123 +773,24 @@
         "label": "ImageProcessing",
         "target": "ImageProcessing.md",
         "kind": "relative",
-        "line": 87
+        "line": 85
       },
       {
         "block_id": "b000033",
         "label": "PhotoAudit",
         "target": "PhotoAudit.md",
         "kind": "relative",
-        "line": 87
+        "line": 85
       },
       {
         "block_id": "b000053",
         "label": "FFmpeg licensing information",
         "target": "https://ffmpeg.org/legal.html",
         "kind": "external",
-        "line": 148
+        "line": 142
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000023",
-        "columns": [
-          "Configuration",
-          "Camera CTest",
-          "iiGraphicAdjust CTest",
-          "Installed consumers"
-        ],
-        "rows": [
-          [
-            "Release shared, optional processing enabled",
-            "21/21",
-            "150/150",
-            "1/1 each"
-          ],
-          [
-            "Release static, optional processing enabled",
-            "21/21",
-            "150/150",
-            "1/1 each"
-          ],
-          [
-            "Debug shared, ASan + UBSan",
-            "21/21",
-            "150/150",
-            "1/1 each"
-          ],
-          [
-            "Release static, independent camera core",
-            "9/9",
-            "No dependency",
-            "1/1"
-          ]
-        ]
-      },
-      {
-        "block_id": "b000041",
-        "columns": [
-          "Configuration",
-          "CTest",
-          "Staged package consumer"
-        ],
-        "rows": [
-          [
-            "Release shared, FFmpeg + Apple native",
-            "13/13",
-            "1/1"
-          ],
-          [
-            "Release static, FFmpeg + Apple native",
-            "13/13",
-            "1/1"
-          ],
-          [
-            "Release static, standard C++ core only",
-            "9/9",
-            "1/1"
-          ],
-          [
-            "Debug shared, ASan + UBSan, FFmpeg + Apple native",
-            "13/13",
-            "Not separately installed"
-          ]
-        ]
-      },
-      {
-        "block_id": "b000051",
-        "columns": [
-          "Inventory",
-          "Observed count"
-        ],
-        "rows": [
-          [
-            "Registered codec identities",
-            "539"
-          ],
-          [
-            "Identities with at least one decoder implementation",
-            "498"
-          ],
-          [
-            "Identities with at least one encoder implementation",
-            "175"
-          ],
-          [
-            "Registered format entries",
-            "414"
-          ],
-          [
-            "Input demuxer entries",
-            "361"
-          ],
-          [
-            "Output muxer entries",
-            "184"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",
