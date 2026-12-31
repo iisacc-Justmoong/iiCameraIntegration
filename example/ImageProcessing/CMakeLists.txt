@@ -36,9 +36,9 @@ else()
     target_compile_options(iiCameraImageProcessing PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 if(IICAMERA_COMPOSITION_BUILD_TOOLS)
-    find_package(iiFileProviderNative 0.6 CONFIG REQUIRED)
+    find_package(iiFileProvider 0.11.1 CONFIG REQUIRED)
     add_executable(iiCameraProcess App/process.cpp)
-    target_link_libraries(iiCameraProcess PRIVATE iiCameraIntegration::ImageProcessing iiFileProvider::Native)
+    target_link_libraries(iiCameraProcess PRIVATE iiCameraIntegration::ImageProcessing iiFileProvider::iiFileProvider)
     set_target_properties(iiCameraProcess PROPERTIES OUTPUT_NAME iicamera-process INSTALL_RPATH_USE_LINK_PATH TRUE)
     if(APPLE)
         set_target_properties(iiCameraProcess PROPERTIES INSTALL_RPATH "@loader_path/../${CMAKE_INSTALL_LIBDIR}")
@@ -59,13 +59,13 @@ if(BUILD_TESTING)
         add_test(NAME iiCamera.processing.cli COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/cli.py"
             "$<TARGET_FILE:iiCameraProcess>" "${CMAKE_CURRENT_SOURCE_DIR}/resources")
         set_tests_properties(iiCamera.processing.cli PROPERTIES TIMEOUT 40
-            ENVIRONMENT "PYTHONPATH=${iiFileProviderNative_PYTHON_DIRECTORY}")
+            ENVIRONMENT "PYTHONPATH=${iiFileProvider_PYTHON_DIRECTORY}")
         add_test(NAME iiCamera.processing.package COMMAND "${CMAKE_COMMAND}"
             "-DBUILD=${CMAKE_CURRENT_BINARY_DIR}" "-DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}"
             "-DLIBDIR=${CMAKE_INSTALL_LIBDIR}" "-DBINDIR=${CMAKE_INSTALL_BINDIR}"
             "-DCONFIG=$<CONFIG>" "-DTOOL_NAME=$<TARGET_FILE_NAME:iiCameraProcess>"
             "-DCAMERA_DIR=${iiCameraIntegration_DIR}" "-DGRAPHIC_DIR=${iiGraphicAdjust_DIR}"
-            "-DPROVIDER_DIR=${iiFileProviderNative_DIR}" "-DPROVIDER_PYTHON=${iiFileProviderNative_PYTHON_DIRECTORY}"
+            "-DPROVIDER_DIR=${iiFileProvider_DIR}" "-DPROVIDER_PYTHON=${iiFileProvider_PYTHON_DIRECTORY}"
             "-DPYTHON=${Python3_EXECUTABLE}" "-DGENERATOR=${CMAKE_GENERATOR}"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/installed_package.cmake")
         set_tests_properties(iiCamera.processing.package PROPERTIES TIMEOUT 180)
